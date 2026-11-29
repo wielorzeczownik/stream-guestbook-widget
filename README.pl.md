@@ -12,165 +12,117 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wielorzeczownik/stream-guestbook-widget/main/assets/demo.webp" alt="Stream Guestbook Widget – animacja nakładki księgi gości w StreamElements" width="600"/>
+  <img src="https://raw.githubusercontent.com/wielorzeczownik/stream-guestbook-widget/main/assets/demo.webp" alt="Stream Guestbook Widget: animacja nakładki księgi gości w StreamElements" width="600"/>
 </p>
 
 <p align="center">🇬🇧 <a href="README.md">English</a> | 🇵🇱 Polski</p>
 
-Darmowy widget do StreamElements dla Twitcha, YouTube i Kicka – widzowie podpisują wirtualną księgę gości komendą na czacie lub poprzez Channel Points. Zlicza wizyty i prowadzi tablicę wyników.
+Księga gości na Twoim streamie. Widz wpisuje `!sign` albo odbiera nagrodę za punkty kanału, na ekranie otwiera się książka, a na stronie pojawia się jego pieczątka. Widget pamięta każdego, kto się wpisał, więc czat może sprawdzić, ile razy już tu był i kto wpada najczęściej.
 
-## Jak to działa
-
-Widzowie wpisują komendę na czacie lub realizują nagrodę Channel Points na Twitchu, żeby podpisać księgę. Na ekranie pojawia się animacja otwierającej się książki. Każdy podpis jest zapamiętywany między streamami – widzowie mogą sprawdzić ile razy się podpisali i rywalizować o miejsce na tablicy wyników.
-
-## Funkcje
-
-- **Podpisywanie komendą czatu** lub **Channel Points** (tylko Twitch)
-- **Wieloplatformowość** – Twitch, YouTube i Kick
-- **Licznik wizyt** – widzowie sprawdzają swój wynik komendą `!visits`
-- **Tablica wyników** – wysyłanie rankingu na czat komendą `!top`
-- **W pełni konfigurowalny** – odpowiedzi na czacie z placeholderami `{name}`, `{count}`, `{target}`
-- **Narzędzia moderatorskie** – reset pojedynczego użytkownika lub wyczyszczenie wszystkich danych
-- **Wygląd** – kolor okładki, stron, pieczątki, własne tekstury dla każdego elementu
-- **Animacja przewracania** – trzy prędkości, konfigurowalna długość wyświetlania
+Działa ze StreamElements na Twitchu, YouTube i Kicku.
 
 ## Instalacja
 
-Pobierz najnowsze wydanie z [GitHub Releases](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest):
+Pobierz zip pod swoje narzędzie z [Releases](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest):
 
-| Plik                                                                                                                                 | Dla                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| [guestbook-widgetio.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook-widgetio.zip) | [widget.io](https://github.com/sigma-cw/widget-io) – import bezpośrednio |
-| [guestbook.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook.zip)                   | StreamElements custom widget – import ręczny                             |
+| Plik                                                                                                                                 | Do czego                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| [guestbook-widgetio.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook-widgetio.zip) | [widget.io](https://github.com/sigma-cw/widget-io) |
+| [guestbook.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook.zip)                   | własny widget StreamElements, wklejany ręcznie     |
 
-### [widget.io](https://github.com/sigma-cw/widget-io)
+W widget.io kliknij **Import** i wybierz zip.
 
-1. Pobierz [guestbook-widgetio.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook-widgetio.zip).
-2. W [widget.io](https://github.com/sigma-cw/widget-io) kliknij **Import** i wybierz plik zip.
-3. Skonfiguruj i zapisz.
+W StreamElements rozpakuj zip, wejdź w **My Overlays**, **New Overlay**, **Add Widget**, **Custom Widget** i kliknij **Open Editor**. Wklej pliki do zakładek (`HTML.html`, `CSS.css`, `SCRIPT.js`, `FIELDS.json`), kliknij **Done** i zapisz.
 
-### StreamElements custom widget
+Przycisk **Test animation** w edytorze pokaże animację bez pisania na czacie.
 
-1. Pobierz [guestbook.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook.zip) i rozpakuj.
-2. Przejdź do **My Overlays** → **New Overlay** → **Add Widget** → **Custom Widget**.
-3. Kliknij **Open Editor** i wypełnij każdą zakładkę odpowiednim plikiem z archiwum:
-   - **HTML** → `HTML.html`
-   - **CSS** → `CSS.css`
-   - **JS** → `SCRIPT.js`
-   - **Fields** → `FIELDS.json`
-4. Kliknij **Done**, skonfiguruj pola widgetu i zapisz.
+## Odpowiedzi na czacie
 
-## Konfiguracja
+Żeby odpowiadać na czacie, widget potrzebuje tokenu JWT ze StreamElements. Skopiuj go z **Account**, **Channels** w [panelu StreamElements](https://streamelements.com/dashboard/account/channels) i wklej w **StreamElements JWT token**. Bez niego książka dalej się otwiera, widget po prostu nic nie pisze.
 
-### Twitch: Channel Points
-
-1. Utwórz nagrodę Channel Points o nazwie dokładnie **Sign Guestbook** (lub zgodnie z ustawieniami widgetu).
-2. W ustawieniach widgetu włącz **Enable Channel Points reward**.
-3. Wyłącz **Enable sign command on Twitch**, jeśli nie chcesz komendy czatu równolegle.
-
-### Twitch: komenda czatu
-
-Włącz **Enable sign command on Twitch** w ustawieniach widgetu. Widzowie używają `!sign` (lub własnej nazwy komendy) na czacie.
-
-### YouTube / Kick
-
-Komenda czatu jest domyślnie włączona dla platform innych niż Twitch. Nie wymaga dodatkowej konfiguracji.
-
-### Token JWT StreamElements
-
-Widget potrzebuje tokena JWT do wysyłania wiadomości na czat.
-
-1. Przejdź do [StreamElements Dashboard](https://streamelements.com/dashboard/account/channels).
-2. Kliknij **Copy** przy tokenie JWT swojego kanału.
-3. Wklej go w pole **StreamElements JWT token** w ustawieniach widgetu.
-
-## Ustawienia
-
-Każde ustawienie poniżej jest polem w edytorze widgetu. Wartości spoza dopuszczalnego zakresu są przycinane, a nie odrzucane – widget zawsze się uruchamia.
-
-### General
-
-| Pole                           | Typ    | Domyślnie | Dopuszczalne         | Znaczenie                                                                             |
-| ------------------------------ | ------ | --------- | -------------------- | ------------------------------------------------------------------------------------- |
-| **StreamElements JWT token**   | tekst  | _(puste)_ | dowolne              | Wymagany do wysyłania wiadomości na czat. Bez niego widget nadal animuje, ale milczy. |
-| **Display duration (seconds)** | liczba | `5`       | `1`–`60`             | Jak długo księga pozostaje otwarta. Wartości poniżej `1` są podnoszone do `1`.        |
-| **Flip speed**                 | lista  | `Normal`  | Slow / Normal / Fast | Mnożnik czasu animacji: Slow to 2×, Fast to 0,5×.                                     |
-
-### Signing
-
-| Pole                                                       | Typ      | Domyślnie                                            | Dopuszczalne | Znaczenie                                                                             |
-| ---------------------------------------------------------- | -------- | ---------------------------------------------------- | ------------ | ------------------------------------------------------------------------------------- |
-| **Sign command name**                                      | tekst    | `sign`                                               | dowolne      | Komenda wpisywana przez widzów, bez prefiksu `!`.                                     |
-| **Enable sign command on Twitch**                          | checkbox | wyłączone                                            | wł. / wył.   | Domyślnie wyłączone, żeby na Twitchu wyzwalaczem były wyłącznie Punkty Kanału.        |
-| **Enable sign command on other platforms (YouTube, Kick)** | checkbox | włączone                                             | wł. / wył.   | Te platformy nie mają Punktów Kanału, więc komenda jest jedynym wyzwalaczem.          |
-| **Enable Channel Points reward (Twitch only)**             | checkbox | włączone                                             | wł. / wył.   | Ignorowane na YouTube i Kicku.                                                        |
-| **Channel Points reward name (Twitch)**                    | tekst    | `Sign Guestbook`                                     | dowolne      | Musi **dokładnie** odpowiadać nazwie nagrody na Twitchu, łącznie z wielkością liter.  |
-| **Enable sign animation**                                  | checkbox | włączone                                             | wł. / wył.   | Wyłączone zachowuje liczniki i odpowiedzi na czacie, ale nic nie pokazuje na ekranie. |
-| **Enable sign message in chat**                            | checkbox | włączone                                             | wł. / wył.   | Wymaga tokenu JWT.                                                                    |
-| **Sign message**                                           | tekst    | `@{name} signed the Guestbook for the {count} time!` | dowolne      | `{name}` to podpisujący, `{count}` jego nowa suma.                                    |
-| **Streak reset after X days without signing**              | liczba   | `7`                                                  | `1`–`365`    | Dni nieobecności kasujące serię widza. Wartości poniżej `1` są podnoszone do `1`.     |
-
-### Reset
-
-| Pole                                 | Typ      | Domyślnie                                       | Dopuszczalne | Znaczenie                                                         |
-| ------------------------------------ | -------- | ----------------------------------------------- | ------------ | ----------------------------------------------------------------- |
-| **Enable reset command**             | checkbox | wyłączone                                       | wł. / wył.   | Domyślnie wyłączone – reset jest nieodwracalny i tylko dla modów. |
-| **Allow users to reset themselves**  | checkbox | wyłączone                                       | wł. / wył.   | Włączone pozwala każdemu widzowi skasować własny wpis.            |
-| **Reset command name**               | tekst    | `reset`                                         | dowolne      | Nazwa komendy, bez prefiksu `!`.                                  |
-| **Reset message (self)**             | tekst    | `@{name}, your Guestbook entry has been reset!` | dowolne      | `{name}` to widz, który zresetował samego siebie.                 |
-| **Reset message (mod resets other)** | tekst    | `@{target}'s Guestbook entry has been reset!`   | dowolne      | `{target}` to zresetowany widz.                                   |
-| **Reset message (user not found)**   | tekst    | `@{target} hasn't signed the Guestbook yet!`    | dowolne      | Wysyłane, gdy wskazany widz nie ma wpisu.                         |
-
-### Visits
-
-| Pole                                                 | Typ      | Domyślnie                                               | Dopuszczalne | Znaczenie                                            |
-| ---------------------------------------------------- | -------- | ------------------------------------------------------- | ------------ | ---------------------------------------------------- |
-| **Enable visits command**                            | checkbox | włączone                                                | wł. / wył.   | Pozwala widzom sprawdzić własną liczbę podpisów.     |
-| **Enable visits animation**                          | checkbox | włączone                                                | wł. / wył.   | Wyłączone odpowiada na czacie bez otwierania księgi. |
-| **Visits command name**                              | tekst    | `visits`                                                | dowolne      | Nazwa komendy, bez prefiksu `!`.                     |
-| **Visits message (signed)**                          | tekst    | `@{name}, you've signed the Guestbook {count} time(s)!` | dowolne      | `{name}`, `{count}`.                                 |
-| **Visits message (never signed)**                    | tekst    | `@{name}, you haven't signed the Guestbook yet!`        | dowolne      | `{name}`.                                            |
-| **Visits message for mods checking others (signed)** | tekst    | `@{target} has signed the Guestbook {count} time(s)!`   | dowolne      | `{target}`, `{count}`.                               |
-| **Visits message for mods checking others (never)**  | tekst    | `@{target} hasn't signed the Guestbook yet!`            | dowolne      | `{target}`.                                          |
-
-### Top
-
-| Pole                                | Typ      | Domyślnie                              | Dopuszczalne | Znaczenie                                  |
-| ----------------------------------- | -------- | -------------------------------------- | ------------ | ------------------------------------------ |
-| **Enable top command**              | checkbox | włączone                               | wł. / wył.   | Pozwala widzom wysłać ranking na czat.     |
-| **Top command name**                | tekst    | `top`                                  | dowolne      | Nazwa komendy, bez prefiksu `!`.           |
-| **Number of top visitors to show**  | liczba   | `5`                                    | `1`–`20`     | Wartości poniżej `1` są podnoszone do `1`. |
-| **Top message**                     | tekst    | `Top visitors: {list}`                 | dowolne      | `{list}` to wyrenderowany ranking.         |
-| **Top message (nobody signed yet)** | tekst    | `Nobody has signed the Guestbook yet!` | dowolne      | Wysyłane, gdy księga gości jest pusta.     |
-
-### Appearance
-
-| Pole                                      | Typ    | Domyślnie | Dopuszczalne  | Znaczenie                                         |
-| ----------------------------------------- | ------ | --------- | ------------- | ------------------------------------------------- |
-| **Stamps per page**                       | liczba | `6`       | `1`–`50`      | Podpisy rysowane na stronie, zanim się przewróci. |
-| **Cover color**                           | kolor  | `#1b1920` | dowolny kolor | Ignorowane, gdy ustawiono teksturę okładki.       |
-| **Front cover texture (overrides color)** | obraz  | _(puste)_ | URL lub plik  | Zastępuje kolor przedniej okładki.                |
-| **Back cover texture (overrides color)**  | obraz  | _(puste)_ | URL lub plik  | Zastępuje kolor tylnej okładki.                   |
-| **Page color**                            | kolor  | `#ffffff` | dowolny kolor | Ignorowane, gdy ustawiono teksturę strony.        |
-| **Page texture (overrides page color)**   | obraz  | _(puste)_ | URL lub plik  | Zastępuje kolor strony.                           |
-| **Stamp color**                           | kolor  | `#1b1920` | dowolny kolor | Ignorowane, gdy ustawiono teksturę pieczątki.     |
-| **Stamp texture (empty = circle)**        | obraz  | _(puste)_ | URL lub plik  | Puste rysuje zwykłe wypełnione koło.              |
+> [!WARNING]
+> Token daje dostęp do całego konta StreamElements. Nie udostępniaj overlaya ani wyeksportowanego widgetu z wpisanym tokenem. Więcej w [SECURITY.md](SECURITY.md).
 
 ## Komendy
 
-| Komenda         | Kto może używać | Co robi                                   |
-| --------------- | --------------- | ----------------------------------------- |
-| `!sign`         | Wszyscy         | Podpisuje księgę gości                    |
-| `!visits`       | Wszyscy         | Pokazuje ile razy użytkownik się podpisał |
-| `!visits @user` | Moderatorzy     | Pokazuje liczbę wizyt innego użytkownika  |
-| `!top`          | Wszyscy         | Wysyła na czat ranking najlepszych gości  |
-| `!reset`        | Moderatorzy     | Resetuje wpis użytkownika w księdze gości |
+| Komenda         | Domyślnie              | Kto                                         |
+| --------------- | ---------------------- | ------------------------------------------- |
+| `!sign`         | wł. na YouTube i Kicku | wszyscy                                     |
+| Punkty kanału   | wł., `Sign Guestbook`  | wszyscy, tylko Twitch                       |
+| `!visits`       | wł.                    | wszyscy, pokazuje własny wynik              |
+| `!visits @nick` | wł.                    | nadawca i moderatorzy                       |
+| `!top`          | wł.                    | wszyscy                                     |
+| `!reset @nick`  | wył.                   | nadawca i moderatorzy                       |
+| `!reset`        | wył.                   | wszyscy, jeśli włączysz reset samego siebie |
 
-Wszystkie nazwy komend są konfigurowalne w ustawieniach widgetu.
+Na Twitchu komenda jest domyślnie wyłączona, więc wpisać się można tylko punktami kanału. Włącz **Enable sign command on Twitch**, żeby działało jedno i drugie. Nazwa nagrody musi się zgadzać co do znaku z tą na Twitchu.
 
-## Budowanie ze źródeł
+Każdy widz może się wpisać raz na stream. Przeładowanie widgetu albo przycisk **Reset stream session** zaczyna nowy. Nazwy komend zmienisz w polach.
 
-Wymagania: [Node.js](https://nodejs.org) 24+.
+**Clear all guestbook data** w edytorze kasuje wszystkich. Nie da się tego cofnąć.
+
+## Znaczniki
+
+Odpowiedzi na czacie przyjmują:
+
+| Znacznik   | Zamienia się na                   |
+| ---------- | --------------------------------- |
+| `{name}`   | widza, który użył komendy         |
+| `{target}` | widza wskazanego przez moderatora |
+| `{count}`  | ile razy się wpisał               |
+| `{list}`   | ranking, w **Top message**        |
+
+## Ustawienia
+
+Wszystko ustawiasz w polach widgetu w edytorze StreamElements. Liczby spoza zakresu są przycinane, więc widget zawsze się uruchomi.
+
+<details>
+<summary>Wszystkie pola</summary>
+
+| Pole                                                       | Domyślnie                                               | Znaczenie                                                        |
+| ---------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- |
+| **StreamElements JWT token**                               | _(puste)_                                               | potrzebny do odpowiedzi na czacie                                |
+| **Display duration (seconds)**                             | `5`                                                     | jak długo książka jest otwarta, od `1` do `60`                   |
+| **Flip speed**                                             | Normal                                                  | Slow trwa dwa razy dłużej, Fast o połowę krócej                  |
+| **Sign command name**                                      | `sign`                                                  | bez `!`                                                          |
+| **Enable sign command on Twitch**                          | wył.                                                    |                                                                  |
+| **Enable sign command on other platforms (YouTube, Kick)** | wł.                                                     |                                                                  |
+| **Enable Channel Points reward (Twitch only)**             | wł.                                                     |                                                                  |
+| **Channel Points reward name (Twitch)**                    | `Sign Guestbook`                                        | dokładna nazwa z Twitcha, z wielkością liter                     |
+| **Enable sign animation**                                  | wł.                                                     | wyłączone dalej liczy i odpisuje, ale nic nie pokazuje           |
+| **Enable sign message in chat**                            | wł.                                                     |                                                                  |
+| **Sign message**                                           | `@{name} signed the Guestbook for the {count} time!`    |                                                                  |
+| **Streak reset after X days without signing**              | `7`                                                     | od `1` do `365`                                                  |
+| **Enable reset command**                                   | wył.                                                    |                                                                  |
+| **Allow users to reset themselves**                        | wył.                                                    | każdy widz może skasować swój wpis                               |
+| **Reset command name**                                     | `reset`                                                 |                                                                  |
+| **Reset message (self)**                                   | `@{name}, your Guestbook entry has been reset!`         |                                                                  |
+| **Reset message (mod resets other)**                       | `@{target}'s Guestbook entry has been reset!`           |                                                                  |
+| **Reset message (user not found)**                         | `@{target} hasn't signed the Guestbook yet!`            |                                                                  |
+| **Enable visits command**                                  | wł.                                                     |                                                                  |
+| **Enable visits animation**                                | wł.                                                     | wyłączone odpisuje na czacie bez otwierania książki              |
+| **Visits command name**                                    | `visits`                                                |                                                                  |
+| **Visits message (signed)**                                | `@{name}, you've signed the Guestbook {count} time(s)!` |                                                                  |
+| **Visits message (never signed)**                          | `@{name}, you haven't signed the Guestbook yet!`        |                                                                  |
+| **Visits message for mods checking others (signed)**       | `@{target} has signed the Guestbook {count} time(s)!`   |                                                                  |
+| **Visits message for mods checking others (never)**        | `@{target} hasn't signed the Guestbook yet!`            |                                                                  |
+| **Enable top command**                                     | wł.                                                     |                                                                  |
+| **Top command name**                                       | `top`                                                   |                                                                  |
+| **Number of top visitors to show**                         | `5`                                                     | od `1` do `20`                                                   |
+| **Top message**                                            | `Top visitors: {list}`                                  |                                                                  |
+| **Top message (nobody signed yet)**                        | `Nobody has signed the Guestbook yet!`                  |                                                                  |
+| **Stamps per page**                                        | `6`                                                     | ile pieczątek mieści strona, zanim się przewróci, od `1` do `50` |
+| **Cover color**                                            | `#1b1920`                                               |                                                                  |
+| **Front cover texture (overrides color)**                  | _(puste)_                                               |                                                                  |
+| **Back cover texture (overrides color)**                   | _(puste)_                                               |                                                                  |
+| **Page color**                                             | `#ffffff`                                               |                                                                  |
+| **Page texture (overrides page color)**                    | _(puste)_                                               |                                                                  |
+| **Stamp color**                                            | `#1b1920`                                               |                                                                  |
+| **Stamp texture (empty = circle)**                         | _(puste)_                                               | bez tekstury rysuje zwykłe kółko                                 |
+
+</details>
+
+## Budowanie
 
 ```bash
 git clone https://github.com/wielorzeczownik/stream-guestbook-widget.git
@@ -179,8 +131,8 @@ npm install
 npm run build
 ```
 
-Zbudowane pliki widgetu trafiają do `widget/compiled/`. Paczka gotowa dla StreamElements jest w `widget/dist/`. Eksport dla [widget.io](https://github.com/sigma-cw/widget-io) jest w `widget/export/`.
+`npm run dev` otwiera podgląd z panelem do wpisywania się jako testowy widz i sprawdzania wszystkich komend.
 
-## Uznania
+## Podziękowania
 
-Animacja przewracania książki jest zaadaptowana z CodePen autorstwa [Nayary Alves](https://codepen.io/diemoritat) – [oryginalny pen](https://codepen.io/diemoritat/pen/LKROYZ).
+Animacja przewracania stron jest przerobiona z [CodePena Nayary Alves](https://codepen.io/diemoritat/pen/LKROYZ).
