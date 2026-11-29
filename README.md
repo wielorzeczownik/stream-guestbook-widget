@@ -12,165 +12,117 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wielorzeczownik/stream-guestbook-widget/main/assets/demo.webp" alt="Stream Guestbook Widget demo – guestbook overlay animation in StreamElements" width="600"/>
+  <img src="https://raw.githubusercontent.com/wielorzeczownik/stream-guestbook-widget/main/assets/demo.webp" alt="Stream Guestbook Widget demo: guestbook overlay animation in StreamElements" width="600"/>
 </p>
 
 <p align="center">🇬🇧 English | 🇵🇱 <a href="README.pl.md">Polski</a></p>
 
-A free StreamElements widget for Twitch, YouTube, and Kick – viewers sign a virtual guestbook via chat command or Channel Points. Tracks visit counts and leaderboards.
+A guestbook for your stream. Viewers type `!sign` or redeem a Channel Points reward, a book flips open on screen and their signature gets stamped on a page. The widget remembers everyone who signed, so chat can check how many times they've been here and who visits the most.
 
-## How it works
-
-Viewers type a chat command or redeem a Channel Points reward on Twitch to sign the guestbook. A book overlay flips open on screen. Every signature is remembered across streams – viewers can check how many times they've signed and compete for the top visitor leaderboard.
-
-## Features
-
-- **Sign via chat command** or **Channel Points** (Twitch only)
-- **Cross-platform** – Twitch, YouTube and Kick
-- **Visit counter** – viewers check their sign count with `!visits`
-- **Top visitors leaderboard** – post rankings to chat with `!top`
-- **Fully customizable** chat responses with `{name}`, `{count}`, `{target}` placeholders
-- **Mod tools** – reset individual users or wipe all data
-- **Appearance** – cover color, page color, stamp color, custom textures for each
-- **Flip animation** – three speed options, configurable display duration
+Works with StreamElements on Twitch, YouTube and Kick.
 
 ## Installation
 
-Download the latest release from [GitHub Releases](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest):
+Download the zip for where you're putting it from [Releases](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest):
 
-| File                                                                                                                                 | For                                                                  |
-| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| [guestbook-widgetio.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook-widgetio.zip) | [widget.io](https://github.com/sigma-cw/widget-io) – import directly |
-| [guestbook.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook.zip)                   | StreamElements custom widget – manual import                         |
+| File                                                                                                                                 | For                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| [guestbook-widgetio.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook-widgetio.zip) | [widget.io](https://github.com/sigma-cw/widget-io) |
+| [guestbook.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook.zip)                   | a StreamElements custom widget, pasted in by hand  |
 
-### [widget.io](https://github.com/sigma-cw/widget-io)
+For widget.io, click **Import** and pick the zip.
 
-1. Download [guestbook-widgetio.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook-widgetio.zip).
-2. In [widget.io](https://github.com/sigma-cw/widget-io) , click **Import** and select the zip.
-3. Configure and save.
+For StreamElements, extract the zip, then go to **My Overlays**, **New Overlay**, **Add Widget**, **Custom Widget** and click **Open Editor**. Paste each file into its tab (`HTML.html`, `CSS.css`, `SCRIPT.js`, `FIELDS.json`), click **Done** and save.
 
-### StreamElements custom widget
+Hit **Test animation** in the editor to see it without going to chat.
 
-1. Download [guestbook.zip](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest/download/guestbook.zip) and extract it.
-2. Go to **My Overlays** → **New Overlay** → **Add Widget** → **Custom Widget**.
-3. Click **Open Editor** and fill in each tab with the matching file from the zip:
-   - **HTML** → `HTML.html`
-   - **CSS** → `CSS.css`
-   - **JS** → `SCRIPT.js`
-   - **Fields** → `FIELDS.json`
-4. Click **Done**, configure the widget fields, and save.
+## Chat replies
 
-## Setup
+To answer in chat the widget needs your StreamElements JWT token. Copy it from **Account**, **Channels** in the [StreamElements dashboard](https://streamelements.com/dashboard/account/channels) and paste it into **StreamElements JWT token**. Without it the book still opens, the widget just stays quiet in chat.
 
-### Twitch: Channel Points
-
-1. Create a Channel Points reward named exactly **Sign Guestbook** (or whatever you set in the widget fields).
-2. In the widget settings, enable **Enable Channel Points reward**.
-3. Disable **Enable sign command on Twitch** if you don't want the chat command alongside it.
-
-### Twitch: chat command
-
-Enable **Enable sign command on Twitch** in the widget settings. Viewers use `!sign` (or your custom command name) in chat.
-
-### YouTube / Kick
-
-Chat command is enabled by default for non-Twitch platforms. No extra setup needed.
-
-### StreamElements JWT token
-
-The widget needs a JWT token to post messages to chat.
-
-1. Go to [StreamElements Dashboard](https://streamelements.com/dashboard/account/channels).
-2. Click **Copy** next to your channel's JWT token.
-3. Paste it into the **StreamElements JWT token** field in the widget settings.
-
-## Configuration
-
-Every setting below is a field in the widget editor. Values outside the accepted range are clamped, not rejected – the widget always starts.
-
-### General
-
-| Field                          | Type     | Default   | Accepted             | Meaning                                                                                    |
-| ------------------------------ | -------- | --------- | -------------------- | ------------------------------------------------------------------------------------------ |
-| **StreamElements JWT token**   | text     | _(empty)_ | any                  | Required to post messages to chat. Without it the widget still animates, but stays silent. |
-| **Display duration (seconds)** | number   | `5`       | `1`–`60`             | How long the book stays open. Values below `1` are raised to `1`.                          |
-| **Flip speed**                 | dropdown | `Normal`  | Slow / Normal / Fast | Multiplies the animation timing: Slow is 2×, Fast is 0.5×.                                 |
-
-### Signing
-
-| Field                                                      | Type     | Default                                              | Accepted  | Meaning                                                                             |
-| ---------------------------------------------------------- | -------- | ---------------------------------------------------- | --------- | ----------------------------------------------------------------------------------- |
-| **Sign command name**                                      | text     | `sign`                                               | any       | Command viewers type, without the `!` prefix.                                       |
-| **Enable sign command on Twitch**                          | checkbox | off                                                  | on / off  | Off by default so Channel Points is the only Twitch trigger. Turn on to allow both. |
-| **Enable sign command on other platforms (YouTube, Kick)** | checkbox | on                                                   | on / off  | Those platforms have no Channel Points, so the command is the only trigger.         |
-| **Enable Channel Points reward (Twitch only)**             | checkbox | on                                                   | on / off  | Ignored on YouTube and Kick.                                                        |
-| **Channel Points reward name (Twitch)**                    | text     | `Sign Guestbook`                                     | any       | Must match the reward name on Twitch **exactly**, including capitalisation.         |
-| **Enable sign animation**                                  | checkbox | on                                                   | on / off  | Off keeps the counters and chat replies but shows nothing on screen.                |
-| **Enable sign message in chat**                            | checkbox | on                                                   | on / off  | Requires a JWT token.                                                               |
-| **Sign message**                                           | text     | `@{name} signed the Guestbook for the {count} time!` | any       | `{name}` is the signer, `{count}` their new total.                                  |
-| **Streak reset after X days without signing**              | number   | `7`                                                  | `1`–`365` | Days of absence that clear a viewer's streak. Values below `1` are raised to `1`.   |
-
-### Reset
-
-| Field                                | Type     | Default                                         | Accepted | Meaning                                                  |
-| ------------------------------------ | -------- | ----------------------------------------------- | -------- | -------------------------------------------------------- |
-| **Enable reset command**             | checkbox | off                                             | on / off | Off by default – resetting is destructive and mods-only. |
-| **Allow users to reset themselves**  | checkbox | off                                             | on / off | On lets any viewer wipe their own entry.                 |
-| **Reset command name**               | text     | `reset`                                         | any      | Command name, without the `!` prefix.                    |
-| **Reset message (self)**             | text     | `@{name}, your Guestbook entry has been reset!` | any      | `{name}` is the viewer who reset themselves.             |
-| **Reset message (mod resets other)** | text     | `@{target}'s Guestbook entry has been reset!`   | any      | `{target}` is the viewer that was reset.                 |
-| **Reset message (user not found)**   | text     | `@{target} hasn't signed the Guestbook yet!`    | any      | Sent when the named viewer has no entry.                 |
-
-### Visits
-
-| Field                                                | Type     | Default                                                 | Accepted | Meaning                                       |
-| ---------------------------------------------------- | -------- | ------------------------------------------------------- | -------- | --------------------------------------------- |
-| **Enable visits command**                            | checkbox | on                                                      | on / off | Lets viewers query their own sign count.      |
-| **Enable visits animation**                          | checkbox | on                                                      | on / off | Off replies in chat without opening the book. |
-| **Visits command name**                              | text     | `visits`                                                | any      | Command name, without the `!` prefix.         |
-| **Visits message (signed)**                          | text     | `@{name}, you've signed the Guestbook {count} time(s)!` | any      | `{name}`, `{count}`.                          |
-| **Visits message (never signed)**                    | text     | `@{name}, you haven't signed the Guestbook yet!`        | any      | `{name}`.                                     |
-| **Visits message for mods checking others (signed)** | text     | `@{target} has signed the Guestbook {count} time(s)!`   | any      | `{target}`, `{count}`.                        |
-| **Visits message for mods checking others (never)**  | text     | `@{target} hasn't signed the Guestbook yet!`            | any      | `{target}`.                                   |
-
-### Top
-
-| Field                               | Type     | Default                                | Accepted | Meaning                                    |
-| ----------------------------------- | -------- | -------------------------------------- | -------- | ------------------------------------------ |
-| **Enable top command**              | checkbox | on                                     | on / off | Lets viewers post the leaderboard to chat. |
-| **Top command name**                | text     | `top`                                  | any      | Command name, without the `!` prefix.      |
-| **Number of top visitors to show**  | number   | `5`                                    | `1`–`20` | Values below `1` are raised to `1`.        |
-| **Top message**                     | text     | `Top visitors: {list}`                 | any      | `{list}` is the rendered ranking.          |
-| **Top message (nobody signed yet)** | text     | `Nobody has signed the Guestbook yet!` | any      | Sent when the guestbook is empty.          |
-
-### Appearance
-
-| Field                                     | Type         | Default   | Accepted      | Meaning                                     |
-| ----------------------------------------- | ------------ | --------- | ------------- | ------------------------------------------- |
-| **Stamps per page**                       | number       | `6`       | `1`–`50`      | Signatures drawn on a page before it flips. |
-| **Cover color**                           | colourpicker | `#1b1920` | any colour    | Ignored when a cover texture is set.        |
-| **Front cover texture (overrides color)** | image        | _(empty)_ | URL or upload | Replaces the front cover colour.            |
-| **Back cover texture (overrides color)**  | image        | _(empty)_ | URL or upload | Replaces the back cover colour.             |
-| **Page color**                            | colourpicker | `#ffffff` | any colour    | Ignored when a page texture is set.         |
-| **Page texture (overrides page color)**   | image        | _(empty)_ | URL or upload | Replaces the page colour.                   |
-| **Stamp color**                           | colourpicker | `#1b1920` | any colour    | Ignored when a stamp texture is set.        |
-| **Stamp texture (empty = circle)**        | image        | _(empty)_ | URL or upload | Empty draws a plain filled circle.          |
+> [!WARNING]
+> The token unlocks your whole StreamElements account. Don't share the overlay or an exported widget with it filled in. See [SECURITY.md](SECURITY.md).
 
 ## Commands
 
-| Command         | Who can use | What it does                             |
-| --------------- | ----------- | ---------------------------------------- |
-| `!sign`         | Everyone    | Signs the guestbook                      |
-| `!visits`       | Everyone    | Shows how many times the user has signed |
-| `!visits @user` | Mods        | Shows visit count for another user       |
-| `!top`          | Everyone    | Posts top visitors to chat               |
-| `!reset`        | Mods        | Resets a user's guestbook entry          |
+| Command         | Default                 | Who                                  |
+| --------------- | ----------------------- | ------------------------------------ |
+| `!sign`         | on for YouTube and Kick | everyone                             |
+| Channel Points  | on, `Sign Guestbook`    | everyone, Twitch only                |
+| `!visits`       | on                      | everyone, shows their own count      |
+| `!visits @user` | on                      | broadcaster and mods                 |
+| `!top`          | on                      | everyone                             |
+| `!reset @user`  | off                     | broadcaster and mods                 |
+| `!reset`        | off                     | everyone, if self reset is turned on |
 
-All command names are configurable in the widget settings.
+On Twitch the sign command is off by default so Channel Points is the only way in. Turn on **Enable sign command on Twitch** to allow both. The reward name has to match the one on Twitch exactly.
+
+Each viewer can sign once per stream. Reloading the widget, or the **Reset stream session** button, starts a new one. Command names can be changed in the fields.
+
+**Clear all guestbook data** in the editor wipes everyone. There's no undo.
+
+## Text
+
+Chat replies take these placeholders:
+
+| Placeholder | Becomes                             |
+| ----------- | ----------------------------------- |
+| `{name}`    | the viewer who ran the command      |
+| `{target}`  | the viewer a mod named              |
+| `{count}`   | how many times they've signed       |
+| `{list}`    | the ranking, in the **Top message** |
+
+## Configuration
+
+Everything is set in the widget's fields in the StreamElements editor. Numbers outside the allowed range are clamped, so the widget always starts.
+
+<details>
+<summary>All fields</summary>
+
+| Field                                                      | Default                                                 | Meaning                                         |
+| ---------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------- |
+| **StreamElements JWT token**                               | _(empty)_                                               | needed for chat replies                         |
+| **Display duration (seconds)**                             | `5`                                                     | how long the book stays open, `1` to `60`       |
+| **Flip speed**                                             | Normal                                                  | Slow is twice as long, Fast is half             |
+| **Sign command name**                                      | `sign`                                                  | without the `!`                                 |
+| **Enable sign command on Twitch**                          | off                                                     |                                                 |
+| **Enable sign command on other platforms (YouTube, Kick)** | on                                                      |                                                 |
+| **Enable Channel Points reward (Twitch only)**             | on                                                      |                                                 |
+| **Channel Points reward name (Twitch)**                    | `Sign Guestbook`                                        | exact Twitch name, capitals included            |
+| **Enable sign animation**                                  | on                                                      | off still counts and replies, but shows nothing |
+| **Enable sign message in chat**                            | on                                                      |                                                 |
+| **Sign message**                                           | `@{name} signed the Guestbook for the {count} time!`    |                                                 |
+| **Streak reset after X days without signing**              | `7`                                                     | `1` to `365`                                    |
+| **Enable reset command**                                   | off                                                     |                                                 |
+| **Allow users to reset themselves**                        | off                                                     | lets any viewer wipe their own entry            |
+| **Reset command name**                                     | `reset`                                                 |                                                 |
+| **Reset message (self)**                                   | `@{name}, your Guestbook entry has been reset!`         |                                                 |
+| **Reset message (mod resets other)**                       | `@{target}'s Guestbook entry has been reset!`           |                                                 |
+| **Reset message (user not found)**                         | `@{target} hasn't signed the Guestbook yet!`            |                                                 |
+| **Enable visits command**                                  | on                                                      |                                                 |
+| **Enable visits animation**                                | on                                                      | off replies in chat without opening the book    |
+| **Visits command name**                                    | `visits`                                                |                                                 |
+| **Visits message (signed)**                                | `@{name}, you've signed the Guestbook {count} time(s)!` |                                                 |
+| **Visits message (never signed)**                          | `@{name}, you haven't signed the Guestbook yet!`        |                                                 |
+| **Visits message for mods checking others (signed)**       | `@{target} has signed the Guestbook {count} time(s)!`   |                                                 |
+| **Visits message for mods checking others (never)**        | `@{target} hasn't signed the Guestbook yet!`            |                                                 |
+| **Enable top command**                                     | on                                                      |                                                 |
+| **Top command name**                                       | `top`                                                   |                                                 |
+| **Number of top visitors to show**                         | `5`                                                     | `1` to `20`                                     |
+| **Top message**                                            | `Top visitors: {list}`                                  |                                                 |
+| **Top message (nobody signed yet)**                        | `Nobody has signed the Guestbook yet!`                  |                                                 |
+| **Stamps per page**                                        | `6`                                                     | stamps on a page before it flips, `1` to `50`   |
+| **Cover color**                                            | `#1b1920`                                               |                                                 |
+| **Front cover texture (overrides color)**                  | _(empty)_                                               |                                                 |
+| **Back cover texture (overrides color)**                   | _(empty)_                                               |                                                 |
+| **Page color**                                             | `#ffffff`                                               |                                                 |
+| **Page texture (overrides page color)**                    | _(empty)_                                               |                                                 |
+| **Stamp color**                                            | `#1b1920`                                               |                                                 |
+| **Stamp texture (empty = circle)**                         | _(empty)_                                               | a plain circle when empty                       |
+
+</details>
 
 ## Building from source
-
-Requirements: [Node.js](https://nodejs.org) 24+.
 
 ```bash
 git clone https://github.com/wielorzeczownik/stream-guestbook-widget.git
@@ -179,8 +131,8 @@ npm install
 npm run build
 ```
 
-The built widget files land in `widget/compiled/`. The StreamElements-ready zip is in `widget/dist/`. For [widget.io](https://github.com/sigma-cw/widget-io), the export zip is in `widget/export/`.
+`npm run dev` opens a local preview with a panel for signing as a test user and running every command.
 
 ## Credits
 
-The book flip animation is adapted from a CodePen by [Nayara Alves](https://codepen.io/diemoritat) – [original pen](https://codepen.io/diemoritat/pen/LKROYZ).
+The book flip is adapted from a [CodePen by Nayara Alves](https://codepen.io/diemoritat/pen/LKROYZ).
