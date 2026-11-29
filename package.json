@@ -1,7 +1,7 @@
 {
   "name": "stream-guestbook-widget",
   "version": "0.3.44",
-  "description": "A free StreamElements browser-source widget for Twitch, YouTube and Kick - viewers sign a virtual guestbook via chat command or Channel Points.",
+  "description": "A StreamElements widget for Twitch, YouTube and Kick that opens a guestbook on screen when viewers sign and counts every visit.",
   "license": "MIT",
   "author": "wielorzeczownik",
   "homepage": "https://github.com/wielorzeczownik/stream-guestbook-widget#readme",

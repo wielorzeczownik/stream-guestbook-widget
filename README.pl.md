@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wielorzeczownik/stream-guestbook-widget/main/assets/demo.webp" alt="Stream Guestbook Widget: animacja nakładki księgi gości w StreamElements" width="600"/>
+  <img src="https://raw.githubusercontent.com/wielorzeczownik/stream-guestbook-widget/main/assets/demo.webp" alt="Stream Guestbook Widget: animacja nakładki księgi gości w StreamElements" width="536"/>
 </p>
 
 <p align="center">🇬🇧 <a href="README.md">English</a> | 🇵🇱 Polski</p>
@@ -55,9 +55,9 @@ Przycisk **Test animation** w edytorze pokaże animację bez pisania na czacie.
 | `!reset @nick`  | wył.                   | nadawca i moderatorzy                       |
 | `!reset`        | wył.                   | wszyscy, jeśli włączysz reset samego siebie |
 
-Na Twitchu komenda jest domyślnie wyłączona, więc wpisać się można tylko punktami kanału. Włącz **Enable sign command on Twitch**, żeby działało jedno i drugie. Nazwa nagrody musi się zgadzać co do znaku z tą na Twitchu.
+Na Twitchu komenda jest domyślnie wyłączona, więc wpisać się można tylko punktami kanału. Włącz **Sign command on Twitch**, żeby działało jedno i drugie. Nazwa nagrody musi się zgadzać co do znaku z tą na Twitchu.
 
-Każdy widz może się wpisać raz na stream. Przeładowanie widgetu albo przycisk **Reset stream session** zaczyna nowy. Nazwy komend zmienisz w polach.
+Każdy widz może się wpisać raz na stream. Przeładowanie widgetu albo przycisk **Start a new stream** zaczyna nowy. Nazwy komend zmienisz w polach.
 
 **Clear all guestbook data** w edytorze kasuje wszystkich. Nie da się tego cofnąć.
 
@@ -70,7 +70,7 @@ Odpowiedzi na czacie przyjmują:
 | `{name}`   | widza, który użył komendy         |
 | `{target}` | widza wskazanego przez moderatora |
 | `{count}`  | ile razy się wpisał               |
-| `{list}`   | ranking, w **Top message**        |
+| `{list}`   | ranking, w **Top reply**          |
 
 ## Ustawienia
 
@@ -79,46 +79,46 @@ Wszystko ustawiasz w polach widgetu w edytorze StreamElements. Liczby spoza zakr
 <details>
 <summary>Wszystkie pola</summary>
 
-| Pole                                                       | Domyślnie                                               | Znaczenie                                                        |
-| ---------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------- |
-| **StreamElements JWT token**                               | _(puste)_                                               | potrzebny do odpowiedzi na czacie                                |
-| **Display duration (seconds)**                             | `5`                                                     | jak długo książka jest otwarta, od `1` do `60`                   |
-| **Flip speed**                                             | Normal                                                  | Slow trwa dwa razy dłużej, Fast o połowę krócej                  |
-| **Sign command name**                                      | `sign`                                                  | bez `!`                                                          |
-| **Enable sign command on Twitch**                          | wył.                                                    |                                                                  |
-| **Enable sign command on other platforms (YouTube, Kick)** | wł.                                                     |                                                                  |
-| **Enable Channel Points reward (Twitch only)**             | wł.                                                     |                                                                  |
-| **Channel Points reward name (Twitch)**                    | `Sign Guestbook`                                        | dokładna nazwa z Twitcha, z wielkością liter                     |
-| **Enable sign animation**                                  | wł.                                                     | wyłączone dalej liczy i odpisuje, ale nic nie pokazuje           |
-| **Enable sign message in chat**                            | wł.                                                     |                                                                  |
-| **Sign message**                                           | `@{name} signed the Guestbook for the {count} time!`    |                                                                  |
-| **Streak reset after X days without signing**              | `7`                                                     | od `1` do `365`                                                  |
-| **Enable reset command**                                   | wył.                                                    |                                                                  |
-| **Allow users to reset themselves**                        | wył.                                                    | każdy widz może skasować swój wpis                               |
-| **Reset command name**                                     | `reset`                                                 |                                                                  |
-| **Reset message (self)**                                   | `@{name}, your Guestbook entry has been reset!`         |                                                                  |
-| **Reset message (mod resets other)**                       | `@{target}'s Guestbook entry has been reset!`           |                                                                  |
-| **Reset message (user not found)**                         | `@{target} hasn't signed the Guestbook yet!`            |                                                                  |
-| **Enable visits command**                                  | wł.                                                     |                                                                  |
-| **Enable visits animation**                                | wł.                                                     | wyłączone odpisuje na czacie bez otwierania książki              |
-| **Visits command name**                                    | `visits`                                                |                                                                  |
-| **Visits message (signed)**                                | `@{name}, you've signed the Guestbook {count} time(s)!` |                                                                  |
-| **Visits message (never signed)**                          | `@{name}, you haven't signed the Guestbook yet!`        |                                                                  |
-| **Visits message for mods checking others (signed)**       | `@{target} has signed the Guestbook {count} time(s)!`   |                                                                  |
-| **Visits message for mods checking others (never)**        | `@{target} hasn't signed the Guestbook yet!`            |                                                                  |
-| **Enable top command**                                     | wł.                                                     |                                                                  |
-| **Top command name**                                       | `top`                                                   |                                                                  |
-| **Number of top visitors to show**                         | `5`                                                     | od `1` do `20`                                                   |
-| **Top message**                                            | `Top visitors: {list}`                                  |                                                                  |
-| **Top message (nobody signed yet)**                        | `Nobody has signed the Guestbook yet!`                  |                                                                  |
-| **Stamps per page**                                        | `6`                                                     | ile pieczątek mieści strona, zanim się przewróci, od `1` do `50` |
-| **Cover color**                                            | `#1b1920`                                               |                                                                  |
-| **Front cover texture (overrides color)**                  | _(puste)_                                               |                                                                  |
-| **Back cover texture (overrides color)**                   | _(puste)_                                               |                                                                  |
-| **Page color**                                             | `#ffffff`                                               |                                                                  |
-| **Page texture (overrides page color)**                    | _(puste)_                                               |                                                                  |
-| **Stamp color**                                            | `#1b1920`                                               |                                                                  |
-| **Stamp texture (empty = circle)**                         | _(puste)_                                               | bez tekstury rysuje zwykłe kółko                                 |
+| Pole                                              | Domyślnie                                        | Znaczenie                                                        |
+| ------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------- |
+| **StreamElements JWT token**                      | _(puste)_                                        | potrzebny do odpowiedzi na czacie                                |
+| **Time on screen**                                | `5`                                              | jak długo książka jest otwarta, od `1` do `60`                   |
+| **Page turn speed**                               | Normal                                           | Slow trwa dwa razy dłużej, Fast o połowę krócej                  |
+| **Sign command name**                             | `sign`                                           | bez `!`                                                          |
+| **Sign command on Twitch**                        | wył.                                             |                                                                  |
+| **Sign command on YouTube and Kick**              | wł.                                              |                                                                  |
+| **Enable Channel Points**                         | wł.                                              |                                                                  |
+| **Channel Points reward name**                    | `Sign Guestbook`                                 | dokładna nazwa z Twitcha, z wielkością liter                     |
+| **Show the book when someone signs**              | wł.                                              | wyłączone dalej liczy i odpisuje, ale nic nie pokazuje           |
+| **Reply in chat when someone signs**              | wł.                                              |                                                                  |
+| **Sign reply**                                    | `@{name} signed the guestbook! Visit #{count}`   |                                                                  |
+| **Days without signing before the streak resets** | `7`                                              | od `1` do `365`                                                  |
+| **Enable reset command**                          | wył.                                             |                                                                  |
+| **Let viewers reset their own entry**             | wył.                                             | każdy widz może skasować swój wpis                               |
+| **Reset command name**                            | `reset`                                          |                                                                  |
+| **Reply when a viewer resets themselves**         | `@{name}, your Guestbook entry has been reset!`  |                                                                  |
+| **Reply when a mod resets someone**               | `@{target}'s Guestbook entry has been reset!`    |                                                                  |
+| **Reply when that viewer never signed**           | `@{target} hasn't signed the Guestbook yet!`     |                                                                  |
+| **Enable visits command**                         | wł.                                              |                                                                  |
+| **Show the book on the visits command**           | wł.                                              | wyłączone odpisuje na czacie bez otwierania książki              |
+| **Visits command name**                           | `visits`                                         |                                                                  |
+| **Visits reply**                                  | `@{name}, your guestbook visits: {count}`        |                                                                  |
+| **Visits reply, never signed**                    | `@{name}, you haven't signed the Guestbook yet!` |                                                                  |
+| **Visits reply when a mod checks someone**        | `Guestbook visits for @{target}: {count}`        |                                                                  |
+| **Same, when that viewer never signed**           | `@{target} hasn't signed the Guestbook yet!`     |                                                                  |
+| **Enable top command**                            | wł.                                              |                                                                  |
+| **Top command name**                              | `top`                                            |                                                                  |
+| **How many viewers the top list shows**           | `5`                                              | od `1` do `20`                                                   |
+| **Top reply**                                     | `Top visitors: {list}`                           |                                                                  |
+| **Top reply when nobody signed yet**              | `Nobody has signed the Guestbook yet!`           |                                                                  |
+| **Stamps per page**                               | `6`                                              | ile pieczątek mieści strona, zanim się przewróci, od `1` do `50` |
+| **Cover color**                                   | `#1b1920`                                        |                                                                  |
+| **Front cover image**                             | _(puste)_                                        |                                                                  |
+| **Back cover image**                              | _(puste)_                                        |                                                                  |
+| **Page color**                                    | `#ffffff`                                        |                                                                  |
+| **Page image**                                    | _(puste)_                                        |                                                                  |
+| **Stamp color**                                   | `#1b1920`                                        |                                                                  |
+| **Stamp image (empty = plain circle)**            | _(puste)_                                        | bez tekstury rysuje zwykłe kółko                                 |
 
 </details>
 

@@ -13,12 +13,64 @@ const COVER_SPEED_MULTIPLIER = 1.5;
 const PAGE_SPEED_MULTIPLIER = 0.4;
 const PAGE_STAGGER_MULTIPLIER = 0.2;
 
-// slight delay so the fade-in settles before pages start moving
-const ANIM_START_DELAY = 0.6;
+// the book is set down first, pages start moving once it lies flat
+const ANIM_START_DELAY = 0.9;
 const PRE_STAMP_PAUSE = 0.3;
 const POST_STAMP_PAUSE = 0.3;
 const POST_OPEN_PAUSE = 0.6;
 const POST_HIDE_CLEANUP_DELAY = 0.5;
+
+const CARRIED: Record<string, [string | number, string | number]> = {
+  '--shift': ['140px', '0px'],
+  '--turn': ['-6deg', '0deg'],
+  '--lift': [0.5, 0],
+  '--tilt': ['14deg', '0deg'],
+};
+const SET_DOWN_S = 0.9;
+const SET_DOWN_EASE = [0.22, 1, 0.36, 1] as const; // fast in, long gentle stop
+const PICK_UP_S = 0.7;
+const PICK_UP_EASE = [0.5, 0, 0.75, 0] as const;
+// share of the pick-up spent crouching before the book starts to move
+const ANTICIPATION = 0.3;
+
+// Squash and stretch --squash > 0 flattens the book, < 0 stretches it.
+// crouch first (anticipation), then stretch on the way out
+const PICK_UP_SQUASH = [0, 0.05, -0.05];
+// an impact (cover slam, stamp) runs through the whole book
+const THUD = 0.05;
+const THUD_S = 0.35;
+const THUD_TIMES = [0, 0.25, 0.6, 1];
+const STAMP_HIT_S = 0.35; // matches the stamp-hit keyframes in index.scss
+
+const carriedToTable = (): Record<string, (string | number)[]> =>
+  Object.fromEntries(
+    Object.entries(CARRIED).map(([key, [carried, onTable]]) => [
+      key,
+      [carried, onTable],
+    ])
+  );
+const tableToCarried = (): Record<string, (string | number)[]> =>
+  Object.fromEntries(
+    Object.entries(CARRIED).map(([key, [carried, onTable]]) => [
+      key,
+      [onTable, onTable, carried],
+    ])
+  );
+
+// the page is a chain of strips, each tilted by --page-bend
+// against the previous one, so the free edge trails the spine and slaps down
+const PAGE_STRIPS = 6;
+const PAGE_BEND_KEYFRAMES = ['0deg', '7deg', '0deg', '2deg', '0deg'];
+const PAGE_BEND_TIMES = [0, 0.4, 0.8, 0.9, 1];
+const PAGE_BEND_EASE = ['easeIn', 'easeInOut', 'easeOut', 'easeIn'] as const;
+// hard cover is heavy: slow start, falls flat, small rebound off the pages
+const COVER_KEYFRAMES = ['180deg', '0deg', '4deg', '0deg'];
+const COVER_TIMES = [0, 0.75, 0.87, 1];
+const COVER_EASE = ['easeIn', 'easeOut', 'easeIn'] as const;
+
+// a guestbook has an empty page after the last signature, so the right side
+// never ends on the bare cover
+const BLANK_LEAVES = 1;
 
 type BookQueueItem = {
   count: number;
@@ -206,11 +258,17 @@ class Book {
         }
       }
 
-      if (backCover) {
-        this.list?.insertBefore(pageElement, backCover);
-      } else {
-        this.list?.append(pageElement);
-      }
+      this.splitIntoStrips(pageElement);
+
+      this.insertLeaf(pageElement, backCover);
+    }
+
+    // the blank leaf only flips with the back cover as one block, so it stays
+    // a single rigid sheet without strips
+    for (let blankIndex = 0; blankIndex < BLANK_LEAVES; blankIndex++) {
+      const blank = this.createContentPage();
+      blank.classList.add('book__list-item--blank');
+      this.insertLeaf(blank, backCover);
     }
 
     this.setZIndices();
@@ -229,6 +287,163 @@ class Book {
       .filter((page): page is HTMLDivElement => page !== null);
   }
 
+  private insertLeaf(
+    leaf: HTMLLIElement,
+    backCover?: HTMLElement | null
+  ): void {
+    if (backCover) {
+      this.list?.insertBefore(leaf, backCover);
+    } else {
+      this.list?.append(leaf);
+    }
+  }
+
+  private splitLeaves(items: HTMLLIElement[]): {
+    used: HTMLLIElement[];
+    blanks: HTMLLIElement[];
+  } {
+    const leaves = items.slice(1, -1);
+    const isBlank = (leaf: HTMLLIElement): boolean =>
+      leaf.classList.contains('book__list-item--blank');
+    return {
+      used: leaves.filter((leaf) => !isBlank(leaf)),
+      blanks: leaves.filter((leaf) => isBlank(leaf)),
+    };
+  }
+
+  // A hard flip
+  private blockFlip(
+    block: HTMLLIElement[],
+    items: HTMLLIElement[],
+    startAt: number,
+    duration: number
+  ): AnimationSequence {
+    const pages = this.pageEls(block);
+    if (pages.length === 0) return [];
+    return [
+      [
+        () => {
+          for (const item of block) {
+            item.classList.add('is-flipped');
+            item.style.zIndex = String(3 * items.length - items.indexOf(item));
+          }
+        },
+        { at: startAt },
+      ],
+      [
+        pages,
+        { '--page-rotate': COVER_KEYFRAMES },
+        { at: startAt, duration, times: COVER_TIMES, ease: [...COVER_EASE] },
+      ],
+      // the moment the hard cover hits the pages
+      ...this.thud(startAt + duration * COVER_TIMES[1]),
+      [
+        () => {
+          for (const item of block) this.prepareFlip(item, items);
+        },
+        { at: startAt + duration / 2 },
+      ],
+    ];
+  }
+
+  private paperFlip(
+    items: HTMLLIElement[],
+    startAt: number,
+    duration: number,
+    staggerS: number
+  ): AnimationSequence {
+    const pages = this.pageEls(items);
+    if (pages.length === 0) return [];
+    return [
+      [
+        pages,
+        { '--page-rotate': ['180deg', '0deg'] },
+        {
+          at: startAt,
+          duration,
+          ease: 'easeInOut',
+          delay: stagger(staggerS),
+        },
+      ],
+      [
+        pages,
+        { '--page-bend': PAGE_BEND_KEYFRAMES },
+        {
+          at: startAt,
+          duration: duration * 1.4,
+          times: PAGE_BEND_TIMES,
+          ease: [...PAGE_BEND_EASE],
+          delay: stagger(staggerS),
+        },
+      ],
+    ];
+  }
+
+  // Each strip holds a full copy of both faces, shifted so only its own
+  // slice shows. Strips nest, so every joint adds one more --page-bend.
+  private splitIntoStrips(item: HTMLLIElement): void {
+    const page = this.getPage(item);
+    if (!page) return;
+    const faces = [...page.children] as HTMLElement[];
+    page.style.setProperty('--strips', String(PAGE_STRIPS));
+
+    let parent: HTMLElement = page;
+    for (let stripIndex = 0; stripIndex < PAGE_STRIPS; stripIndex++) {
+      const strip = document.createElement('div');
+      strip.className = 'book__strip';
+      strip.style.setProperty('--strip', String(stripIndex));
+      for (const face of faces) {
+        const clip = document.createElement('div');
+        clip.className = face.classList.contains('book__page-face--front')
+          ? 'book__strip-face book__strip-face--front'
+          : 'book__strip-face book__strip-face--back';
+        clip.append(face.cloneNode(true));
+        strip.append(clip);
+      }
+      parent.append(strip);
+      parent = strip;
+    }
+    for (const face of faces) face.remove();
+  }
+
+  private setDown(): AnimationSequence {
+    if (!this.list) return [];
+    return [
+      [
+        this.list,
+        carriedToTable(),
+        { at: 0, duration: SET_DOWN_S, ease: [...SET_DOWN_EASE] },
+      ],
+    ];
+  }
+
+  private pickUp(startAt: number): AnimationSequence {
+    if (!this.list) return [];
+    return [
+      [
+        this.list,
+        { ...tableToCarried(), '--squash': PICK_UP_SQUASH },
+        {
+          at: startAt,
+          duration: PICK_UP_S,
+          times: [0, ANTICIPATION, 1],
+          ease: [...PICK_UP_EASE],
+        },
+      ],
+    ];
+  }
+
+  private thud(impactAt: number): AnimationSequence {
+    if (!this.list) return [];
+    return [
+      [
+        this.list,
+        { '--squash': [0, THUD, -THUD * 0.35, 0] },
+        { at: impactAt, duration: THUD_S, times: THUD_TIMES },
+      ],
+    ];
+  }
+
   private showSign(count: number): Promise<void> {
     const { flipSpeed, stampsPerPage, displayDuration } = this.config;
     return new Promise((resolve) => {
@@ -238,7 +453,7 @@ class Book {
 
       const items = this.getItems();
       const frontCover = items[0];
-      const contentPages = items.slice(1, -1);
+      const { used: contentPages, blanks } = this.splitLeaves(items);
       const backCover = items[items.length - 1];
 
       const COVER_S = COVER_SPEED_MULTIPLIER * flipSpeed; // cover flips slower
@@ -248,7 +463,7 @@ class Book {
       this.wrapper?.classList.add('is-visible');
 
       const STAMPS_PER_LEAF = 2 * stampsPerPage;
-      // if the new stamp is on the back face, flip all pages; otherwise the last leaf stays half-open
+      // if the new stamp is on the back face, flip all pages, otherwise the last leaf stays half-open
       const isNewStampOnBack = (count - 1) % STAMPS_PER_LEAF >= stampsPerPage;
       const pagesToFlip = isNewStampOnBack
         ? contentPages
@@ -256,22 +471,10 @@ class Book {
       // Pages that weren't flipped open still need to be flipped during close
       const remainingPages = contentPages.slice(pagesToFlip.length);
 
-      const seq: AnimationSequence = [];
-
-      const frontCoverPage = this.getPage(frontCover);
-      seq.push([
-        () => {
-          this.prepareFlip(frontCover, items);
-        },
-        { at: ANIM_START_DELAY },
-      ]);
-      if (frontCoverPage) {
-        seq.push([
-          frontCoverPage,
-          { '--page-rotate': ['180deg', '0deg'] },
-          { at: ANIM_START_DELAY, duration: COVER_S, ease: 'easeOut' },
-        ]);
-      }
+      const seq: AnimationSequence = [
+        ...this.setDown(),
+        ...this.blockFlip([frontCover], items, ANIM_START_DELAY, COVER_S),
+      ];
 
       // Flip content pages with a small stagger so they fan out slightly
       for (const [index, pageItem] of pagesToFlip.entries()) {
@@ -282,19 +485,14 @@ class Book {
           { at: ANIM_START_DELAY + COVER_S + index * STAGGER_S },
         ]);
       }
-      const openPageEls = this.pageEls(pagesToFlip);
-      if (openPageEls.length > 0) {
-        seq.push([
-          openPageEls,
-          { '--page-rotate': ['180deg', '0deg'] },
-          {
-            at: ANIM_START_DELAY + COVER_S,
-            duration: QUICK_S,
-            delay: stagger(STAGGER_S),
-            ease: 'easeOut',
-          },
-        ]);
-      }
+      seq.push(
+        ...this.paperFlip(
+          pagesToFlip,
+          ANIM_START_DELAY + COVER_S,
+          QUICK_S,
+          STAGGER_S
+        )
+      );
 
       // wait for the last page flip before slamming the stamp
       const stampAt =
@@ -304,45 +502,33 @@ class Book {
         (pagesToFlip.length > 0 ? QUICK_S : 0) +
         PRE_STAMP_PAUSE;
 
-      seq.push([
-        () =>
-          this.list
-            ?.querySelector<HTMLElement>('.book__stamp--new')
-            ?.classList.add('is-stamping'),
-        { at: stampAt },
-      ]);
+      seq.push(
+        [
+          () =>
+            this.list
+              ?.querySelectorAll<HTMLElement>('.book__stamp--new')
+              .forEach((stamp) => stamp.classList.add('is-stamping')),
+          { at: stampAt },
+        ],
+        ...this.thud(stampAt + STAMP_HIT_S / 2)
+      );
 
       const closeAt = stampAt + POST_STAMP_PAUSE + displayDuration / 1000;
-      // pages that stayed on the right during open need to close first
-      const closeItems = [...remainingPages, backCover];
+      // closing lifts the whole right stack with the back cover in one go
+      seq.push(
+        ...this.blockFlip(
+          [...remainingPages, ...blanks, backCover],
+          items,
+          closeAt,
+          COVER_S
+        )
+      );
 
-      for (const [index, pageItem] of closeItems.entries()) {
-        seq.push([
-          () => {
-            this.prepareFlip(pageItem, items);
-          },
-          { at: closeAt + index * STAGGER_S },
-        ]);
-      }
-      const closePageEls = this.pageEls(closeItems);
-      if (closePageEls.length > 0) {
-        seq.push([
-          closePageEls,
-          { '--page-rotate': ['180deg', '0deg'] },
-          {
-            at: closeAt,
-            duration: QUICK_S,
-            delay: stagger(STAGGER_S),
-            ease: 'easeOut',
-          },
-        ]);
-      }
-
-      const hideAt =
-        closeAt + (remainingPages.length + 1) * STAGGER_S + QUICK_S;
+      const hideAt = closeAt + COVER_S + STAGGER_S;
 
       seq.push(
         [() => this.wrapper?.classList.remove('is-visible'), { at: hideAt }],
+        ...this.pickUp(hideAt),
         [
           () => {
             this.reset();
@@ -365,7 +551,7 @@ class Book {
 
       const items = this.getItems();
       const frontCover = items[0];
-      const contentPages = items.slice(1, -1);
+      const { used: contentPages, blanks } = this.splitLeaves(items);
       const backCover = items[items.length - 1];
 
       const QUICK_S = PAGE_SPEED_MULTIPLIER * flipSpeed;
@@ -373,26 +559,13 @@ class Book {
 
       this.wrapper?.classList.add('is-visible');
 
-      const seq: AnimationSequence = [];
-
       // Front cover first, then all remaining pages staggered together
-      const frontCoverPage = this.getPage(frontCover);
-      seq.push([
-        () => {
-          this.prepareFlip(frontCover, items);
-        },
-        { at: ANIM_START_DELAY },
-      ]);
-      if (frontCoverPage) {
-        seq.push([
-          frontCoverPage,
-          { '--page-rotate': ['180deg', '0deg'] },
-          { at: ANIM_START_DELAY, duration: QUICK_S, ease: 'easeOut' },
-        ]);
-      }
+      const seq: AnimationSequence = [
+        ...this.setDown(),
+        ...this.blockFlip([frontCover], items, ANIM_START_DELAY, QUICK_S),
+      ];
 
-      const restPages = [...contentPages, backCover];
-      for (const [index, pageItem] of restPages.entries()) {
+      for (const [index, pageItem] of contentPages.entries()) {
         seq.push([
           () => {
             this.prepareFlip(pageItem, items);
@@ -400,19 +573,20 @@ class Book {
           { at: ANIM_START_DELAY + QUICK_S + index * STAGGER_S },
         ]);
       }
-      const restOpenEls = this.pageEls(restPages);
-      if (restOpenEls.length > 0) {
-        seq.push([
-          restOpenEls,
-          { '--page-rotate': ['180deg', '0deg'] },
-          {
-            at: ANIM_START_DELAY + QUICK_S,
-            duration: QUICK_S,
-            delay: stagger(STAGGER_S),
-            ease: 'easeOut',
-          },
-        ]);
-      }
+      seq.push(
+        ...this.paperFlip(
+          contentPages,
+          ANIM_START_DELAY + QUICK_S,
+          QUICK_S,
+          STAGGER_S
+        ),
+        ...this.blockFlip(
+          [...blanks, backCover],
+          items,
+          ANIM_START_DELAY + QUICK_S + contentPages.length * STAGGER_S,
+          QUICK_S
+        )
+      );
 
       // Brief pause after all pages are open, then just disappear
       const hideAt =
@@ -424,6 +598,7 @@ class Book {
 
       seq.push(
         [() => this.wrapper?.classList.remove('is-visible'), { at: hideAt }],
+        ...this.pickUp(hideAt),
         [
           () => {
             this.reset();

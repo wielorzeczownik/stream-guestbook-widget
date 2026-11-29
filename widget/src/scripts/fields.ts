@@ -55,7 +55,7 @@ export function parseFields(
     enableSignMessage: isEnabled('enableSignMessage', true),
     signMessage: getString(
       'signMessage',
-      '@{name} signed the Guestbook for the {count} time!'
+      '@{name} signed the guestbook! Visit #{count}'
     ),
     enableSignAnimation: isEnabled('enableSignAnimation', true),
     enableResetCommand: isEnabled('enableResetCommand', false),
@@ -78,7 +78,7 @@ export function parseFields(
     visitsCommandName: getString('visitsCommandName', DEFAULT_VISITS_COMMAND),
     visitsMessageFound: getString(
       'visitsMessageFound',
-      "@{name}, you've signed the Guestbook {count} time(s)!"
+      '@{name}, your guestbook visits: {count}'
     ),
     visitsMessageNotFound: getString(
       'visitsMessageNotFound',
@@ -86,7 +86,7 @@ export function parseFields(
     ),
     visitsMessageFoundOther: getString(
       'visitsMessageFoundOther',
-      '@{target} has signed the Guestbook {count} time(s)!'
+      'Guestbook visits for @{target}: {count}'
     ),
     visitsMessageNotFoundOther: getString(
       'visitsMessageNotFoundOther',

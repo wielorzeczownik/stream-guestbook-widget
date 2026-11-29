@@ -17,6 +17,6 @@ Problems in StreamElements itself or in upstream packages (`@tixyel/streamelemen
 ## Running it safely
 
 - The JWT token gives full access to your StreamElements account, not just chat. Anyone who can open the overlay editor can read it, so don't share an overlay or export the widget with the token filled in.
-- Leave **Allow users to reset themselves** off unless you're fine with viewers wiping their own history.
+- Leave **Let viewers reset their own entry** off unless you're fine with viewers wiping their own history.
 - Upload custom textures through the StreamElements library instead of linking images from other sites.
 - The widget loads its helper library from jsDelivr, so that service sees the overlay's requests.
