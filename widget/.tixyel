@@ -1,7 +1,7 @@
 {
   "type": "single",
   "name": "guestbook",
-  "description": "A stream overlay widget where viewers sign the guestbook via chat command or Channel Points redemption. Works with Twitch, YouTube, and Kick via StreamElements.",
+  "description": "A StreamElements widget for Twitch, YouTube and Kick that opens a guestbook on screen when viewers sign and counts every visit.",
   "version": "0.3.44",
   "config": "../tixyel.config.ts",
   "metadata": {
