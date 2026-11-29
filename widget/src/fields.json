@@ -12,13 +12,13 @@
     "value": "0.3.44"
   },
   "jwtToken": {
-    "label": "StreamElements JWT token",
+    "label": "StreamElements JWT token (needed for chat replies)",
     "type": "text",
     "value": "",
     "group": "General"
   },
   "displayDuration": {
-    "label": "Display duration (seconds)",
+    "label": "Time on screen (seconds)",
     "type": "number",
     "value": 5,
     "min": 1,
@@ -26,7 +26,7 @@
     "group": "General"
   },
   "flipSpeed": {
-    "label": "Flip speed",
+    "label": "Page turn speed",
     "type": "dropdown",
     "value": "normal",
     "options": {
@@ -43,60 +43,60 @@
   },
   "btnResetSession": {
     "type": "button",
-    "label": "Reset stream session (allow re-signing)",
+    "label": "Start a new stream (everyone can sign again)",
     "group": "Signing"
   },
   "signCommandName": {
-    "label": "Sign command name",
+    "label": "Sign command name (without !)",
     "type": "text",
     "value": "sign",
     "group": "Signing"
   },
   "enableSignCommandTwitch": {
-    "label": "Enable sign command on Twitch (use instead of Channel Points)",
+    "label": "Sign command on Twitch (off = Channel Points only)",
     "type": "checkbox",
     "value": false,
     "group": "Signing"
   },
   "enableSignCommandOther": {
-    "label": "Enable sign command on other platforms (YouTube, Kick)",
+    "label": "Sign command on YouTube and Kick",
     "type": "checkbox",
     "value": true,
     "group": "Signing"
   },
   "enableSignReward": {
-    "label": "Enable Channel Points reward (Twitch only)",
+    "label": "Enable Channel Points (Twitch only)",
     "type": "checkbox",
     "value": true,
     "group": "Signing"
   },
   "enableSignAnimation": {
-    "label": "Enable sign animation",
+    "label": "Show the book when someone signs",
     "type": "checkbox",
     "value": true,
     "group": "Signing"
   },
   "signRewardName": {
-    "label": "Channel Points reward name (Twitch)",
+    "label": "Channel Points reward name (exact)",
     "type": "text",
     "value": "Sign Guestbook",
     "group": "Signing"
   },
   "enableSignMessage": {
-    "label": "Enable sign message in chat",
+    "label": "Reply in chat when someone signs",
     "type": "checkbox",
     "value": true,
     "group": "Signing"
   },
   "signMessage": {
-    "label": "Sign message use {name} and {count}",
+    "label": "Sign reply ({name}, {count})",
     "type": "text",
-    "value": "@{name} signed the Guestbook for the {count} time!",
+    "value": "@{name} signed the guestbook! Visit #{count}",
     "group": "Signing"
   },
   "btnClearAll": {
     "type": "button",
-    "label": "Clear all guestbook data",
+    "label": "Clear all guestbook data (can't be undone)",
     "group": "Reset"
   },
   "enableResetCommand": {
@@ -106,31 +106,31 @@
     "group": "Reset"
   },
   "enableSelfReset": {
-    "label": "Allow users to reset themselves",
+    "label": "Let viewers reset their own entry",
     "type": "checkbox",
     "value": false,
     "group": "Reset"
   },
   "resetCommandName": {
-    "label": "Reset command name",
+    "label": "Reset command name (without !)",
     "type": "text",
     "value": "reset",
     "group": "Reset"
   },
   "resetMessageSelf": {
-    "label": "Reset message (self) use {name}",
+    "label": "Reply when a viewer resets themselves ({name})",
     "type": "text",
     "value": "@{name}, your Guestbook entry has been reset!",
     "group": "Reset"
   },
   "resetMessageOther": {
-    "label": "Reset message (mod resets other) use {target}",
+    "label": "Reply when a mod resets someone ({target})",
     "type": "text",
     "value": "@{target}'s Guestbook entry has been reset!",
     "group": "Reset"
   },
   "resetMessageNotFound": {
-    "label": "Reset message (user not found) use {target}",
+    "label": "Reply when that viewer never signed ({target})",
     "type": "text",
     "value": "@{target} hasn't signed the Guestbook yet!",
     "group": "Reset"
@@ -147,44 +147,44 @@
     "group": "Visits"
   },
   "enableVisitsAnimation": {
-    "label": "Enable visits animation",
+    "label": "Show the book on the visits command",
     "type": "checkbox",
     "value": true,
     "group": "Visits"
   },
   "visitsCommandName": {
-    "label": "Visits command name",
+    "label": "Visits command name (without !)",
     "type": "text",
     "value": "visits",
     "group": "Visits"
   },
   "visitsMessageFound": {
-    "label": "Visits message (signed) use {name} and {count}",
+    "label": "Visits reply ({name}, {count})",
     "type": "text",
-    "value": "@{name}, you've signed the Guestbook {count} time(s)!",
+    "value": "@{name}, your guestbook visits: {count}",
     "group": "Visits"
   },
   "visitsMessageNotFound": {
-    "label": "Visits message (never signed) use {name}",
+    "label": "Visits reply, never signed ({name})",
     "type": "text",
     "value": "@{name}, you haven't signed the Guestbook yet!",
     "group": "Visits"
   },
   "visitsMessageFoundOther": {
-    "label": "Visits message for mods checking others (signed) use {target} and {count}",
+    "label": "Visits reply when a mod checks someone ({target}, {count})",
     "type": "text",
-    "value": "@{target} has signed the Guestbook {count} time(s)!",
+    "value": "Guestbook visits for @{target}: {count}",
     "group": "Visits"
   },
   "visitsMessageNotFoundOther": {
-    "label": "Visits message for mods checking others (never signed) use {target}",
+    "label": "Same, when that viewer never signed ({target})",
     "type": "text",
     "value": "@{target} hasn't signed the Guestbook yet!",
     "group": "Visits"
   },
   "btnPostTop": {
     "type": "button",
-    "label": "Post top in chat",
+    "label": "Post the top list in chat",
     "group": "Top"
   },
   "enableTopCommand": {
@@ -194,13 +194,13 @@
     "group": "Top"
   },
   "topCommandName": {
-    "label": "Top command name",
+    "label": "Top command name (without !)",
     "type": "text",
     "value": "top",
     "group": "Top"
   },
   "topCount": {
-    "label": "Number of top visitors to show",
+    "label": "How many viewers the top list shows",
     "type": "number",
     "value": 5,
     "min": 1,
@@ -208,19 +208,19 @@
     "group": "Top"
   },
   "topMessage": {
-    "label": "Top message use {list}",
+    "label": "Top reply ({list})",
     "type": "text",
     "value": "Top visitors: {list}",
     "group": "Top"
   },
   "topMessageEmpty": {
-    "label": "Top message (nobody signed yet)",
+    "label": "Top reply when nobody signed yet",
     "type": "text",
     "value": "Nobody has signed the Guestbook yet!",
     "group": "Top"
   },
   "streakResetDays": {
-    "label": "Streak reset after X days without signing",
+    "label": "Days without signing before the streak resets",
     "type": "number",
     "value": 7,
     "min": 1,
@@ -242,13 +242,13 @@
     "group": "Appearance"
   },
   "coverTextureFront": {
-    "label": "Front cover texture (overrides color)",
+    "label": "Front cover image (replaces the color)",
     "type": "image-input",
     "value": "",
     "group": "Appearance"
   },
   "coverTextureBack": {
-    "label": "Back cover texture (overrides color)",
+    "label": "Back cover image (replaces the color)",
     "type": "image-input",
     "value": "",
     "group": "Appearance"
@@ -260,7 +260,7 @@
     "group": "Appearance"
   },
   "pageTexture": {
-    "label": "Page texture (overrides page color)",
+    "label": "Page image (replaces the color)",
     "type": "image-input",
     "value": "",
     "group": "Appearance"
@@ -272,7 +272,7 @@
     "group": "Appearance"
   },
   "stampTexture": {
-    "label": "Stamp texture (empty = circle)",
+    "label": "Stamp image (empty = plain circle)",
     "type": "image-input",
     "value": "",
     "group": "Appearance"

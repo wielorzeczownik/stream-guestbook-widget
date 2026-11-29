@@ -55,9 +55,9 @@ To answer in chat the widget needs your StreamElements JWT token. Copy it from *
 | `!reset @user`  | off                     | broadcaster and mods                 |
 | `!reset`        | off                     | everyone, if self reset is turned on |
 
-On Twitch the sign command is off by default so Channel Points is the only way in. Turn on **Enable sign command on Twitch** to allow both. The reward name has to match the one on Twitch exactly.
+On Twitch the sign command is off by default so Channel Points is the only way in. Turn on **Sign command on Twitch** to allow both. The reward name has to match the one on Twitch exactly.
 
-Each viewer can sign once per stream. Reloading the widget, or the **Reset stream session** button, starts a new one. Command names can be changed in the fields.
+Each viewer can sign once per stream. Reloading the widget, or the **Start a new stream** button, starts a new one. Command names can be changed in the fields.
 
 **Clear all guestbook data** in the editor wipes everyone. There's no undo.
 
@@ -65,12 +65,12 @@ Each viewer can sign once per stream. Reloading the widget, or the **Reset strea
 
 Chat replies take these placeholders:
 
-| Placeholder | Becomes                             |
-| ----------- | ----------------------------------- |
-| `{name}`    | the viewer who ran the command      |
-| `{target}`  | the viewer a mod named              |
-| `{count}`   | how many times they've signed       |
-| `{list}`    | the ranking, in the **Top message** |
+| Placeholder | Becomes                           |
+| ----------- | --------------------------------- |
+| `{name}`    | the viewer who ran the command    |
+| `{target}`  | the viewer a mod named            |
+| `{count}`   | how many times they've signed     |
+| `{list}`    | the ranking, in the **Top reply** |
 
 ## Configuration
 
@@ -79,46 +79,46 @@ Everything is set in the widget's fields in the StreamElements editor. Numbers o
 <details>
 <summary>All fields</summary>
 
-| Field                                                      | Default                                                 | Meaning                                         |
-| ---------------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------- |
-| **StreamElements JWT token**                               | _(empty)_                                               | needed for chat replies                         |
-| **Display duration (seconds)**                             | `5`                                                     | how long the book stays open, `1` to `60`       |
-| **Flip speed**                                             | Normal                                                  | Slow is twice as long, Fast is half             |
-| **Sign command name**                                      | `sign`                                                  | without the `!`                                 |
-| **Enable sign command on Twitch**                          | off                                                     |                                                 |
-| **Enable sign command on other platforms (YouTube, Kick)** | on                                                      |                                                 |
-| **Enable Channel Points reward (Twitch only)**             | on                                                      |                                                 |
-| **Channel Points reward name (Twitch)**                    | `Sign Guestbook`                                        | exact Twitch name, capitals included            |
-| **Enable sign animation**                                  | on                                                      | off still counts and replies, but shows nothing |
-| **Enable sign message in chat**                            | on                                                      |                                                 |
-| **Sign message**                                           | `@{name} signed the Guestbook for the {count} time!`    |                                                 |
-| **Streak reset after X days without signing**              | `7`                                                     | `1` to `365`                                    |
-| **Enable reset command**                                   | off                                                     |                                                 |
-| **Allow users to reset themselves**                        | off                                                     | lets any viewer wipe their own entry            |
-| **Reset command name**                                     | `reset`                                                 |                                                 |
-| **Reset message (self)**                                   | `@{name}, your Guestbook entry has been reset!`         |                                                 |
-| **Reset message (mod resets other)**                       | `@{target}'s Guestbook entry has been reset!`           |                                                 |
-| **Reset message (user not found)**                         | `@{target} hasn't signed the Guestbook yet!`            |                                                 |
-| **Enable visits command**                                  | on                                                      |                                                 |
-| **Enable visits animation**                                | on                                                      | off replies in chat without opening the book    |
-| **Visits command name**                                    | `visits`                                                |                                                 |
-| **Visits message (signed)**                                | `@{name}, you've signed the Guestbook {count} time(s)!` |                                                 |
-| **Visits message (never signed)**                          | `@{name}, you haven't signed the Guestbook yet!`        |                                                 |
-| **Visits message for mods checking others (signed)**       | `@{target} has signed the Guestbook {count} time(s)!`   |                                                 |
-| **Visits message for mods checking others (never)**        | `@{target} hasn't signed the Guestbook yet!`            |                                                 |
-| **Enable top command**                                     | on                                                      |                                                 |
-| **Top command name**                                       | `top`                                                   |                                                 |
-| **Number of top visitors to show**                         | `5`                                                     | `1` to `20`                                     |
-| **Top message**                                            | `Top visitors: {list}`                                  |                                                 |
-| **Top message (nobody signed yet)**                        | `Nobody has signed the Guestbook yet!`                  |                                                 |
-| **Stamps per page**                                        | `6`                                                     | stamps on a page before it flips, `1` to `50`   |
-| **Cover color**                                            | `#1b1920`                                               |                                                 |
-| **Front cover texture (overrides color)**                  | _(empty)_                                               |                                                 |
-| **Back cover texture (overrides color)**                   | _(empty)_                                               |                                                 |
-| **Page color**                                             | `#ffffff`                                               |                                                 |
-| **Page texture (overrides page color)**                    | _(empty)_                                               |                                                 |
-| **Stamp color**                                            | `#1b1920`                                               |                                                 |
-| **Stamp texture (empty = circle)**                         | _(empty)_                                               | a plain circle when empty                       |
+| Field                                             | Default                                          | Meaning                                         |
+| ------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------- |
+| **StreamElements JWT token**                      | _(empty)_                                        | needed for chat replies                         |
+| **Time on screen**                                | `5`                                              | how long the book stays open, `1` to `60`       |
+| **Page turn speed**                               | Normal                                           | Slow is twice as long, Fast is half             |
+| **Sign command name**                             | `sign`                                           | without the `!`                                 |
+| **Sign command on Twitch**                        | off                                              |                                                 |
+| **Sign command on YouTube and Kick**              | on                                               |                                                 |
+| **Enable Channel Points**                         | on                                               |                                                 |
+| **Channel Points reward name**                    | `Sign Guestbook`                                 | exact Twitch name, capitals included            |
+| **Show the book when someone signs**              | on                                               | off still counts and replies, but shows nothing |
+| **Reply in chat when someone signs**              | on                                               |                                                 |
+| **Sign reply**                                    | `@{name} signed the guestbook! Visit #{count}`   |                                                 |
+| **Days without signing before the streak resets** | `7`                                              | `1` to `365`                                    |
+| **Enable reset command**                          | off                                              |                                                 |
+| **Let viewers reset their own entry**             | off                                              | lets any viewer wipe their own entry            |
+| **Reset command name**                            | `reset`                                          |                                                 |
+| **Reply when a viewer resets themselves**         | `@{name}, your Guestbook entry has been reset!`  |                                                 |
+| **Reply when a mod resets someone**               | `@{target}'s Guestbook entry has been reset!`    |                                                 |
+| **Reply when that viewer never signed**           | `@{target} hasn't signed the Guestbook yet!`     |                                                 |
+| **Enable visits command**                         | on                                               |                                                 |
+| **Show the book on the visits command**           | on                                               | off replies in chat without opening the book    |
+| **Visits command name**                           | `visits`                                         |                                                 |
+| **Visits reply**                                  | `@{name}, your guestbook visits: {count}`        |                                                 |
+| **Visits reply, never signed**                    | `@{name}, you haven't signed the Guestbook yet!` |                                                 |
+| **Visits reply when a mod checks someone**        | `Guestbook visits for @{target}: {count}`        |                                                 |
+| **Same, when that viewer never signed**           | `@{target} hasn't signed the Guestbook yet!`     |                                                 |
+| **Enable top command**                            | on                                               |                                                 |
+| **Top command name**                              | `top`                                            |                                                 |
+| **How many viewers the top list shows**           | `5`                                              | `1` to `20`                                     |
+| **Top reply**                                     | `Top visitors: {list}`                           |                                                 |
+| **Top reply when nobody signed yet**              | `Nobody has signed the Guestbook yet!`           |                                                 |
+| **Stamps per page**                               | `6`                                              | stamps on a page before it flips, `1` to `50`   |
+| **Cover color**                                   | `#1b1920`                                        |                                                 |
+| **Front cover image**                             | _(empty)_                                        |                                                 |
+| **Back cover image**                              | _(empty)_                                        |                                                 |
+| **Page color**                                    | `#ffffff`                                        |                                                 |
+| **Page image**                                    | _(empty)_                                        |                                                 |
+| **Stamp color**                                   | `#1b1920`                                        |                                                 |
+| **Stamp image (empty = plain circle)**            | _(empty)_                                        | a plain circle when empty                       |
 
 </details>
 
