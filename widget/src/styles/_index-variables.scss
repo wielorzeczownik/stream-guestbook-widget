@@ -1,6 +1,5 @@
 $dark: #1b1920;
 $off-white: #dedede;
-
 $drop-shadow: drop-shadow(
     0 calc(1rem + var(--lift, 0) * 3rem) calc(2rem + var(--lift, 0) * 3rem)
       rgb(0 0 0 / calc(19% - var(--lift, 0) * 9%))
