@@ -5,6 +5,27 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.3.44...v0.4.0) - 2026-12-01
+
+### Features
+
+- Make page turns, covers and stamps feel physical (#344) ([d82e488](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/d82e488f9d35ab31e3c1270eecff912ae25be9f0))
+
+### Documentation
+
+- Link tech badges to their homepages ([aa3c0a1](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/aa3c0a1bb3e1081f4a0636a0a25677a35165f852))
+- Move logo above title and tidy badges ([ee176d1](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/ee176d1e56601b8162c88dedf26c2dd920ffb0d3))
+- Rewrite readme and expand security policy (#343) ([2f2f013](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/2f2f013cef76648f3ecbdd52358bafd1bc784dc1))
+
+### Dependencies
+
+- Update dependency eslint-plugin-sonarjs to v4.2.3 (#346) ([e5f16e9](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/e5f16e98ae4a4e956552aaa1bf2f3915d0bd14ee))
+- Update dependency @types/node to v26.6.11 (#345) ([1a43d70](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/1a43d70f7bde9fbe8184c6d586b3e58100492168))
+- Update dependency eslint-plugin-unicorn to v80 (#339) ([f5438a1](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/f5438a1974e51adc620675012fa2dd8448d4da59))
+- Lock file maintenance (#341) ([637905f](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/637905f746febc7221c012689b064346d2f6c735))
+- Update dependency typescript-eslint to v8.73.0 (#338) ([bb60b16](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/bb60b165b3dca6f0a728430d46aa844ea1f702d9))
+- Update dependency eslint to v10.15.0 (#337) ([c036acc](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/c036acc4c1980de2189eea0500bf2d7c24eb3120))
+
 ## [0.3.44](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.3.43...v0.3.44) - 2026-11-23
 
 ### Documentation
