@@ -23,7 +23,7 @@ Działa ze StreamElements na Twitchu, YouTube i Kicku.
 
 ## Instalacja
 
-Pobierz zip pod swoje narzędzie z [Releases](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest):
+Pobierz zip pod swoje narzędzie z [Releases](https://github.com/wielorzeczownik/stream-guestbook-widget/releases/latest) albo z [itch.io](https://wielorzeczownik.itch.io/stream-guestbook-widget):
 
 | Plik                                                                                                                                 | Do czego                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
