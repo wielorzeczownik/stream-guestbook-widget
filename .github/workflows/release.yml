@@ -257,3 +257,38 @@ jobs:
           TAG: ${{ needs.prepare-release.outputs.tag }}
           LATEST: ${{ needs.prepare-release.outputs.prerelease != 'true' }}
         run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest="$LATEST"
+
+  publish-itch:
+    name: itch.io
+    environment: release
+    needs:
+      - prepare-release
+      - build-artifacts
+    if: ${{ needs.prepare-release.outputs.released == 'true' && needs.prepare-release.outputs.prerelease != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: {}
+    env:
+      # renovate: datasource=github-tags depName=itchio/butler extractVersion=^v(?<version>.+)$
+      BUTLER_VERSION: 15.32.0
+      ITCH_GAME: wielorzeczownik/stream-guestbook-widget
+    steps:
+      - name: Download widget artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: widget-export
+          path: dist
+
+      - name: Install butler
+        uses: remarkablegames/setup-butler@64c286ef04cbc1e3ef65914939d34187ae29c422 # v3.0.4
+        with:
+          butler-version: ${{ env.BUTLER_VERSION }}
+
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          VERSION: ${{ needs.prepare-release.outputs.version }}
+        run: |
+          set -euo pipefail
+          butler push dist/guestbook-widgetio.zip "$ITCH_GAME:widgetio" --userversion "$VERSION"
+          butler push dist/guestbook.zip "$ITCH_GAME:streamelements" --userversion "$VERSION"
