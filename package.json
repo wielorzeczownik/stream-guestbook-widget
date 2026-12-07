@@ -41,7 +41,7 @@
     "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-unicorn": "80.0.0",
     "jiti": "2.7.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "rollup-plugin-external-globals": "0.13.0",
     "sass": "1.108.2",
     "stylelint": "17.16.0",
