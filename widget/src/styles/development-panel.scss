@@ -1,12 +1,22 @@
-@use 'development-panel-variables' as *;
+$background: #1a1a1a;
+$surface: #242424;
+$border: #2e2e2e;
+$accent: #42b883;
+$accent-dim: rgb(66 184 131 / 12%);
+$text: #d4d4d4;
+$text-muted: #6b6b6b;
+$danger: #f56565;
+$danger-dim: rgb(245 101 101 / 10%);
+$font:
+  system-ui,
+  -apple-system,
+  sans-serif;
 
-#development-panel,
 .development-panel {
   position: fixed;
   top: 12px;
   right: 12px;
   z-index: 9999;
-  box-sizing: border-box;
   width: 240px;
   overflow: hidden;
   font-family: $font;
@@ -39,6 +49,7 @@
     }
 
     &-title {
+      display: block;
       margin-bottom: 5px;
       font-size: 10px;
       font-weight: 600;
@@ -49,7 +60,6 @@
   }
 
   input[type='text'] {
-    box-sizing: border-box;
     width: 100%;
     padding: 4px 8px;
     font-family: $font;
@@ -79,23 +89,25 @@
     border: 1px solid transparent;
     border-radius: 4px;
     transition:
+      color 0.1s,
       background 0.1s,
       border-color 0.1s;
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
       color: $accent;
       background: $accent-dim;
       border-color: rgb(66 184 131 / 30%);
     }
-  }
 
-  &__button--danger {
-    color: $danger;
+    &.development-panel__button--danger {
+      color: $danger;
 
-    &:hover {
-      color: $danger !important;
-      background: $danger-dim !important;
-      border-color: rgb(245 101 101 / 30%) !important;
+      &:hover,
+      &:focus-visible {
+        background: $danger-dim;
+        border-color: rgb(245 101 101 / 30%);
+      }
     }
   }
 
@@ -103,6 +115,7 @@
     max-height: 120px;
     margin-top: 2px;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   &__guest-row {

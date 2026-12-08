@@ -1,4 +1,4 @@
-@use 'index-variables' as *;
+$dark: #1b1920;
 
 *,
 *::before,
@@ -23,7 +23,7 @@ body {
   opacity: 0;
   perspective: 900px;
   perspective-origin: center 20%;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.5s ease-out;
 
   &.is-visible {
     pointer-events: auto;
@@ -40,7 +40,15 @@ body {
   height: 300px;
   padding: 0;
   margin: 0;
-  filter: $drop-shadow;
+  filter: drop-shadow(
+      0 calc(1rem + var(--lift, 0) * 3rem) calc(2rem + var(--lift, 0) * 3rem)
+        rgb(0 0 0 / calc(19% - var(--lift, 0) * 9%))
+    )
+    drop-shadow(
+      0 calc(0.6rem + var(--lift, 0) * 2.5rem)
+        calc(0.6rem + var(--lift, 0) * 2.5rem)
+        rgb(0 0 0 / calc(23% - var(--lift, 0) * 18%))
+    );
   transform: translateY(var(--shift, 0)) rotateZ(var(--turn, 0deg))
     scale(calc(1 + var(--squash, 0)), calc(1 - var(--squash, 0)))
     rotateX(calc(35deg + var(--tilt, 0deg)))
@@ -248,7 +256,7 @@ body {
     &--new.is-stamping::before {
       opacity: 0.7;
       transform: scale(1) rotate(-4deg);
-      animation: stamp-hit 0.35s ease-in forwards;
+      animation: stamp-hit var(--stamp-hit, 0.35s) ease-in forwards;
     }
   }
 }

@@ -1,10 +1,5 @@
 import Tixyel from '@tixyel/streamelements';
-import {
-  animate,
-  type AnimationPlaybackControls,
-  type AnimationSequence,
-  stagger,
-} from 'motion';
+import { animate, type AnimationSequence, stagger } from 'motion';
 
 import type { Config } from '@/types';
 
@@ -18,7 +13,6 @@ const ANIM_START_DELAY = 0.9;
 const PRE_STAMP_PAUSE = 0.3;
 const POST_STAMP_PAUSE = 0.3;
 const POST_OPEN_PAUSE = 0.6;
-const POST_HIDE_CLEANUP_DELAY = 0.5;
 
 const CARRIED: Record<string, [string | number, string | number]> = {
   '--shift': ['140px', '0px'],
@@ -40,15 +34,8 @@ const PICK_UP_SQUASH = [0, 0.05, -0.05];
 const THUD = 0.05;
 const THUD_S = 0.35;
 const THUD_TIMES = [0, 0.25, 0.6, 1];
-const STAMP_HIT_S = 0.35; // matches the stamp-hit keyframes in index.scss
+const STAMP_HIT_S = 0.35; // drives the stamp-hit keyframes via --stamp-hit
 
-const carriedToTable = (): Record<string, (string | number)[]> =>
-  Object.fromEntries(
-    Object.entries(CARRIED).map(([key, [carried, onTable]]) => [
-      key,
-      [carried, onTable],
-    ])
-  );
 const tableToCarried = (): Record<string, (string | number)[]> =>
   Object.fromEntries(
     Object.entries(CARRIED).map(([key, [carried, onTable]]) => [
@@ -56,6 +43,8 @@ const tableToCarried = (): Record<string, (string | number)[]> =>
       [onTable, onTable, carried],
     ])
   );
+
+const url = (source: string) => (source ? `url(${source})` : 'none');
 
 // the page is a chain of strips, each tilted by --page-bend
 // against the previous one, so the free edge trails the spine and slaps down
@@ -79,23 +68,20 @@ type BookQueueItem = {
 };
 
 class Book {
-  private readonly wrapper: HTMLDivElement | null;
-  private readonly list: HTMLUListElement | null;
-  private readonly queue: InstanceType<
-    typeof Tixyel.modules.useQueue<BookQueueItem>
-  >;
-  private activeSequence: AnimationPlaybackControls | undefined = undefined;
+  private readonly wrapper = document.getElementById(
+    'wrapper'
+  ) as HTMLDivElement | null;
+  private readonly list = document.getElementById(
+    'book'
+  ) as HTMLUListElement | null;
+  private readonly queue = new Tixyel.modules.useQueue<BookQueueItem>({
+    processor: async ({ value: { count, visit, onDone } }) => {
+      await (visit ? this.showVisit(count) : this.showSign(count));
+      onDone?.();
+    },
+  });
 
   constructor(private readonly config: Config) {
-    this.config = config;
-    this.wrapper = document.getElementById('wrapper') as HTMLDivElement | null;
-    this.list = document.getElementById('book') as HTMLUListElement | null;
-    this.queue = new Tixyel.modules.useQueue<BookQueueItem>({
-      processor: async ({ value: { count, visit, onDone } }) => {
-        await (visit ? this.showVisit(count) : this.showSign(count));
-        onDone?.();
-      },
-    });
     this.applyStyles();
   }
 
@@ -105,31 +91,21 @@ class Book {
     root.style.setProperty('--cover-color', config.coverColor);
     root.style.setProperty(
       '--cover-texture-front',
-      config.coverTextureFront ? `url(${config.coverTextureFront})` : 'none'
+      url(config.coverTextureFront)
     );
     root.style.setProperty(
       '--cover-texture-back',
-      config.coverTextureBack ? `url(${config.coverTextureBack})` : 'none'
+      url(config.coverTextureBack)
     );
     root.style.setProperty('--page-color', config.pageColor);
-    root.style.setProperty(
-      '--page-texture',
-      config.pageTexture ? `url(${config.pageTexture})` : 'none'
-    );
-    root.style.setProperty(
-      '--stamp-texture',
-      config.stampTexture ? `url(${config.stampTexture})` : 'none'
-    );
+    root.style.setProperty('--page-texture', url(config.pageTexture));
+    root.style.setProperty('--stamp-texture', url(config.stampTexture));
+    root.style.setProperty('--stamp-hit', `${STAMP_HIT_S}s`);
     // texture handles the color already, border would just double up
     root.style.setProperty(
       '--stamp-color',
       config.stampTexture ? 'transparent' : config.stampColor
     );
-  }
-
-  private cancelPending(): void {
-    this.activeSequence?.stop();
-    this.activeSequence = undefined;
   }
 
   private getPage(item: HTMLDivElement | HTMLLIElement): HTMLDivElement | null {
@@ -203,15 +179,10 @@ class Book {
       : 'book__stamp book__stamp--filled';
   }
 
-  // shouldMarkNew highlights the last stamp slot for the stamp-drop animation
+  // shouldMarkNew highlights the last stamp slot for the stamp-drop animation.
+  // Expects reset() to have cleared the old content pages
   private buildPages(count: number, shouldMarkNew = true): void {
     const { stampsPerPage } = this.config;
-
-    const contentPageItems =
-      this.list?.querySelectorAll<HTMLElement>(
-        '.book__list-item:not(:first-child):not(:last-child)'
-      ) ?? [];
-    for (const pageItem of contentPageItems) pageItem.remove();
 
     const backCover = this.list?.querySelector<HTMLElement>(
       '.book__list-item:last-child'
@@ -311,7 +282,7 @@ class Book {
     };
   }
 
-  // A hard flip
+  // a hard flip, the whole block turns as one rigid sheet
   private blockFlip(
     block: HTMLLIElement[],
     items: HTMLLIElement[],
@@ -411,7 +382,7 @@ class Book {
     return [
       [
         this.list,
-        carriedToTable(),
+        CARRIED,
         { at: 0, duration: SET_DOWN_S, ease: [...SET_DOWN_EASE] },
       ],
     ];
@@ -420,6 +391,7 @@ class Book {
   private pickUp(startAt: number): AnimationSequence {
     if (!this.list) return [];
     return [
+      [() => this.wrapper?.classList.remove('is-visible'), { at: startAt }],
       [
         this.list,
         { ...tableToCarried(), '--squash': PICK_UP_SQUASH },
@@ -444,172 +416,148 @@ class Book {
     ];
   }
 
-  private showSign(count: number): Promise<void> {
+  private async showSign(count: number): Promise<void> {
     const { flipSpeed, stampsPerPage, displayDuration } = this.config;
-    return new Promise((resolve) => {
-      this.cancelPending();
-      this.reset();
-      this.buildPages(count);
+    this.reset();
+    this.buildPages(count);
 
-      const items = this.getItems();
-      const frontCover = items[0];
-      const { used: contentPages, blanks } = this.splitLeaves(items);
-      const backCover = items[items.length - 1];
+    const items = this.getItems();
+    const frontCover = items[0];
+    const { used: contentPages, blanks } = this.splitLeaves(items);
+    const backCover = items[items.length - 1];
 
-      const COVER_S = COVER_SPEED_MULTIPLIER * flipSpeed; // cover flips slower
-      const QUICK_S = PAGE_SPEED_MULTIPLIER * flipSpeed; // content pages flip fast
-      const STAGGER_S = PAGE_STAGGER_MULTIPLIER * flipSpeed;
+    const COVER_S = COVER_SPEED_MULTIPLIER * flipSpeed; // cover flips slower
+    const QUICK_S = PAGE_SPEED_MULTIPLIER * flipSpeed; // content pages flip fast
+    const STAGGER_S = PAGE_STAGGER_MULTIPLIER * flipSpeed;
 
-      this.wrapper?.classList.add('is-visible');
+    this.wrapper?.classList.add('is-visible');
 
-      const STAMPS_PER_LEAF = 2 * stampsPerPage;
-      // if the new stamp is on the back face, flip all pages, otherwise the last leaf stays half-open
-      const isNewStampOnBack = (count - 1) % STAMPS_PER_LEAF >= stampsPerPage;
-      const pagesToFlip = isNewStampOnBack
-        ? contentPages
-        : contentPages.slice(0, -1);
-      // Pages that weren't flipped open still need to be flipped during close
-      const remainingPages = contentPages.slice(pagesToFlip.length);
+    const STAMPS_PER_LEAF = 2 * stampsPerPage;
+    // if the new stamp is on the back face, flip all pages, otherwise the last leaf stays half-open
+    const isNewStampOnBack = (count - 1) % STAMPS_PER_LEAF >= stampsPerPage;
+    const pagesToFlip = isNewStampOnBack
+      ? contentPages
+      : contentPages.slice(0, -1);
+    // Pages that weren't flipped open still need to be flipped during close
+    const remainingPages = contentPages.slice(pagesToFlip.length);
 
-      const seq: AnimationSequence = [
-        ...this.setDown(),
-        ...this.blockFlip([frontCover], items, ANIM_START_DELAY, COVER_S),
-      ];
+    const seq: AnimationSequence = [
+      ...this.setDown(),
+      ...this.blockFlip([frontCover], items, ANIM_START_DELAY, COVER_S),
+    ];
 
-      // Flip content pages with a small stagger so they fan out slightly
-      for (const [index, pageItem] of pagesToFlip.entries()) {
-        seq.push([
-          () => {
-            this.prepareFlip(pageItem, items);
-          },
-          { at: ANIM_START_DELAY + COVER_S + index * STAGGER_S },
-        ]);
-      }
-      seq.push(
-        ...this.paperFlip(
-          pagesToFlip,
-          ANIM_START_DELAY + COVER_S,
-          QUICK_S,
-          STAGGER_S
-        )
-      );
+    // Flip content pages with a small stagger so they fan out slightly
+    for (const [index, pageItem] of pagesToFlip.entries()) {
+      seq.push([
+        () => {
+          this.prepareFlip(pageItem, items);
+        },
+        { at: ANIM_START_DELAY + COVER_S + index * STAGGER_S },
+      ]);
+    }
+    seq.push(
+      ...this.paperFlip(
+        pagesToFlip,
+        ANIM_START_DELAY + COVER_S,
+        QUICK_S,
+        STAGGER_S
+      )
+    );
 
-      // wait for the last page flip before slamming the stamp
-      const stampAt =
-        ANIM_START_DELAY +
-        COVER_S +
-        pagesToFlip.length * STAGGER_S +
-        (pagesToFlip.length > 0 ? QUICK_S : 0) +
-        PRE_STAMP_PAUSE;
+    // wait for the last page flip before slamming the stamp
+    const stampAt =
+      ANIM_START_DELAY +
+      COVER_S +
+      pagesToFlip.length * STAGGER_S +
+      (pagesToFlip.length > 0 ? QUICK_S : 0) +
+      PRE_STAMP_PAUSE;
 
-      seq.push(
-        [
-          () =>
-            this.list
-              ?.querySelectorAll<HTMLElement>('.book__stamp--new')
-              .forEach((stamp) => stamp.classList.add('is-stamping')),
-          { at: stampAt },
-        ],
-        ...this.thud(stampAt + STAMP_HIT_S / 2)
-      );
+    seq.push(
+      [
+        () =>
+          this.list
+            ?.querySelectorAll<HTMLElement>('.book__stamp--new')
+            .forEach((stamp) => stamp.classList.add('is-stamping')),
+        { at: stampAt },
+      ],
+      ...this.thud(stampAt + STAMP_HIT_S / 2)
+    );
 
-      const closeAt = stampAt + POST_STAMP_PAUSE + displayDuration / 1000;
-      // closing lifts the whole right stack with the back cover in one go
-      seq.push(
-        ...this.blockFlip(
-          [...remainingPages, ...blanks, backCover],
-          items,
-          closeAt,
-          COVER_S
-        )
-      );
+    const closeAt = stampAt + POST_STAMP_PAUSE + displayDuration / 1000;
+    // closing lifts the whole right stack with the back cover in one go
+    seq.push(
+      ...this.blockFlip(
+        [...remainingPages, ...blanks, backCover],
+        items,
+        closeAt,
+        COVER_S
+      )
+    );
 
-      const hideAt = closeAt + COVER_S + STAGGER_S;
+    const hideAt = closeAt + COVER_S + STAGGER_S;
 
-      seq.push(
-        [() => this.wrapper?.classList.remove('is-visible'), { at: hideAt }],
-        ...this.pickUp(hideAt),
-        [
-          () => {
-            this.reset();
-            resolve();
-          },
-          { at: hideAt + POST_HIDE_CLEANUP_DELAY },
-        ]
-      );
+    seq.push(...this.pickUp(hideAt));
 
-      this.activeSequence = animate(seq);
-    });
+    await animate(seq);
+    this.reset();
   }
 
-  private showVisit(count: number): Promise<void> {
+  private async showVisit(count: number): Promise<void> {
     const { flipSpeed } = this.config;
-    return new Promise((resolve) => {
-      this.cancelPending();
-      this.reset();
-      this.buildPages(count, false);
+    this.reset();
+    this.buildPages(count, false);
 
-      const items = this.getItems();
-      const frontCover = items[0];
-      const { used: contentPages, blanks } = this.splitLeaves(items);
-      const backCover = items[items.length - 1];
+    const items = this.getItems();
+    const frontCover = items[0];
+    const { used: contentPages, blanks } = this.splitLeaves(items);
+    const backCover = items[items.length - 1];
 
-      const QUICK_S = PAGE_SPEED_MULTIPLIER * flipSpeed;
-      const STAGGER_S = PAGE_STAGGER_MULTIPLIER * flipSpeed;
+    const QUICK_S = PAGE_SPEED_MULTIPLIER * flipSpeed;
+    const STAGGER_S = PAGE_STAGGER_MULTIPLIER * flipSpeed;
 
-      this.wrapper?.classList.add('is-visible');
+    this.wrapper?.classList.add('is-visible');
 
-      // Front cover first, then all remaining pages staggered together
-      const seq: AnimationSequence = [
-        ...this.setDown(),
-        ...this.blockFlip([frontCover], items, ANIM_START_DELAY, QUICK_S),
-      ];
+    // Front cover first, then all remaining pages staggered together
+    const seq: AnimationSequence = [
+      ...this.setDown(),
+      ...this.blockFlip([frontCover], items, ANIM_START_DELAY, QUICK_S),
+    ];
 
-      for (const [index, pageItem] of contentPages.entries()) {
-        seq.push([
-          () => {
-            this.prepareFlip(pageItem, items);
-          },
-          { at: ANIM_START_DELAY + QUICK_S + index * STAGGER_S },
-        ]);
-      }
-      seq.push(
-        ...this.paperFlip(
-          contentPages,
-          ANIM_START_DELAY + QUICK_S,
-          QUICK_S,
-          STAGGER_S
-        ),
-        ...this.blockFlip(
-          [...blanks, backCover],
-          items,
-          ANIM_START_DELAY + QUICK_S + contentPages.length * STAGGER_S,
-          QUICK_S
-        )
-      );
+    for (const [index, pageItem] of contentPages.entries()) {
+      seq.push([
+        () => {
+          this.prepareFlip(pageItem, items);
+        },
+        { at: ANIM_START_DELAY + QUICK_S + index * STAGGER_S },
+      ]);
+    }
+    seq.push(
+      ...this.paperFlip(
+        contentPages,
+        ANIM_START_DELAY + QUICK_S,
+        QUICK_S,
+        STAGGER_S
+      ),
+      ...this.blockFlip(
+        [...blanks, backCover],
+        items,
+        ANIM_START_DELAY + QUICK_S + contentPages.length * STAGGER_S,
+        QUICK_S
+      )
+    );
 
-      // Brief pause after all pages are open, then just disappear
-      const hideAt =
-        ANIM_START_DELAY +
-        QUICK_S +
-        (contentPages.length + 1) * STAGGER_S +
-        QUICK_S +
-        POST_OPEN_PAUSE;
+    // Brief pause after all pages are open, then just disappear
+    const hideAt =
+      ANIM_START_DELAY +
+      QUICK_S +
+      (contentPages.length + 1) * STAGGER_S +
+      QUICK_S +
+      POST_OPEN_PAUSE;
 
-      seq.push(
-        [() => this.wrapper?.classList.remove('is-visible'), { at: hideAt }],
-        ...this.pickUp(hideAt),
-        [
-          () => {
-            this.reset();
-            resolve();
-          },
-          { at: hideAt + POST_HIDE_CLEANUP_DELAY },
-        ]
-      );
+    seq.push(...this.pickUp(hideAt));
 
-      this.activeSequence = animate(seq);
-    });
+    await animate(seq);
+    this.reset();
   }
 
   enqueueSign(count: number, onDone?: () => void): void {

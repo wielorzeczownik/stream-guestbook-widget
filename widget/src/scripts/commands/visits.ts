@@ -12,36 +12,28 @@ export function initVisits(config: Config): void {
     if (!config.enableVisitsCommand) return;
 
     const target = arguments_[0]?.replace(/^@/, '');
+    const { userId, displayName } = getUser(event);
+    let count: number;
+    let message: string;
+
     if (target && isModeratorOrBroadcaster(event)) {
-      const guestEntry = Object.values(storage.data.guests).find(
+      const guest = Object.values(storage.data.guests).find(
         (entry) => entry.displayName.toLowerCase() === target.toLowerCase()
       );
-      const count = guestEntry?.count ?? 0;
-      const template =
+      count = guest?.count ?? 0;
+      message = (
         count === 0
           ? config.visitsMessageNotFoundOther
-          : config.visitsMessageFoundOther;
-      const message = template
-        .replace('{target}', () => target)
-        .replace('{count}', () => String(count));
-      if (count > 0 && config.enableVisitsAnimation) {
-        queueVisit(count, () => {
-          void sendChatMessage(message);
-        });
-      } else {
-        void sendChatMessage(message);
-      }
-      return;
+          : config.visitsMessageFoundOther
+      ).replace('{target}', () => target);
+    } else {
+      count = storage.data.guests[userId]?.count ?? 0;
+      message = (
+        count === 0 ? config.visitsMessageNotFound : config.visitsMessageFound
+      ).replace('{name}', () => displayName);
     }
+    message = message.replace('{count}', () => String(count));
 
-    const { userId, displayName: name } = getUser(event);
-    const entry = storage.data.guests[userId];
-    const count = entry?.count ?? 0;
-    const template =
-      count === 0 ? config.visitsMessageNotFound : config.visitsMessageFound;
-    const message = template
-      .replace('{name}', () => name)
-      .replace('{count}', () => String(count));
     if (count > 0 && config.enableVisitsAnimation) {
       queueVisit(count, () => {
         void sendChatMessage(message);
