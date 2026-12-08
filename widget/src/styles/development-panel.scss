@@ -49,6 +49,7 @@ $font:
     }
 
     &-title {
+      display: block;
       margin-bottom: 5px;
       font-size: 10px;
       font-weight: 600;
@@ -114,6 +115,7 @@ $font:
     max-height: 120px;
     margin-top: 2px;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   &__guest-row {
