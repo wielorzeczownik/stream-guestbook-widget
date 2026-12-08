@@ -9,7 +9,7 @@
   },
   "widgetVersion": {
     "type": "hidden",
-    "value": "0.4.0"
+    "value": "0.4.1"
   },
   "jwtToken": {
     "label": "StreamElements JWT token (needed for chat replies)",

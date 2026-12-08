@@ -5,6 +5,39 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.1](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.0...v0.4.1) - 2026-12-08
+
+### Refactoring
+
+- Clean up book animation, visits command and dev panel (#363) ([95b9cdb](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/95b9cdbc9c7a15a1c56f535b668c40aa769cd927))
+
+### Documentation
+
+- Link itch.io page ([eaf860b](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/eaf860b7c50759b6eba4ac0373cc0bf8577ddd66))
+
+### CI/CD
+
+- Update anchore/sbom-action action to v0.24.4 (#358) ([b7acffd](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/b7acffd0ca76a2b3a22d992b6bcbe274fc498704))
+- Update taiki-e/install-action action to v2.90.11 (#359) ([d369657](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/d3696572bb6f943217ed531c657109adefd41a16))
+- Run label and assign on pull_request now that pull_request_target is blocked (#362) ([e5a6561](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/e5a6561e83158998b3e7d491db3a476f2320347e))
+- Update davidanson/markdownlint-cli2-action action to v25.1.0 (#352) ([2ba974f](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/2ba974f28c953b747c80ff38c3081736d17cee12))
+- Push stable releases to itch.io ([0a8c8ae](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/0a8c8ae2cd40e80304638b56c8d1bc6bb2339a30))
+- Update taiki-e/install-action action to v2.90.8 (#348) ([6746983](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/6746983f26effafc8349f289c4be9b19fe88d8bb))
+
+### Dependencies
+
+- Lock file maintenance (#361) ([5aa95c1](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/5aa95c10796f1ac00bc5a853bc9b1f71fa572dac))
+- Update dependency eslint to v10.16.0 (#360) ([9d00b9f](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/9d00b9f1f1473f760b2a13aec55b0a3ec0e7875c))
+- Update stylelint (#353) ([6e0a6ac](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/6e0a6ac52dca99269606788e012319845d059637))
+- Update dependency vite to v8.4.1 (#357) ([47d3832](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/47d3832ab44e3f9fc6692841598ed2dd461597d9))
+- Update dependency stylelint-config-recess-order to v7.10.2 (#356) ([d87b80b](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/d87b80b0e893a4f1b56be3de0ebc66d634db6208))
+- Update dependency prettier to v3.10.2 (#355) ([d3d33f3](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/d3d33f3b8b342ce811fe77196beb6b413936c053))
+- Update dependency eslint-config-prettier to v10.1.9 (#354) ([ae1327c](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/ae1327ccea85b43b58e573d316dd92e690cc5cc0))
+- Update html-eslint monorepo to v0.69.0 (#351) ([e7c4c95](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/e7c4c9539105204a5c63caff29c1c0600cbb7eba))
+- Update dependency vite to v8.4.0 (#350) ([f9a7ff9](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/f9a7ff9d454bcaaecddb05bbeaa7d50617b59695))
+- Update dependency typescript-eslint to v8.74.0 (#349) ([69cdb1f](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/69cdb1fa20fdbedd9f5f45ac1a7d7fbc1eebec75))
+- Update dependency vitest to v5.1.2 (#347) ([d4fd0f7](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/d4fd0f74af151107fd3f6bf5dc730c1ecbac1dbd))
+
 ## [0.4.0](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.3.44...v0.4.0) - 2026-12-01
 
 ### Features
