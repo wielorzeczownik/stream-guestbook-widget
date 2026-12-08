@@ -26,6 +26,8 @@ const PICK_UP_S = 0.7;
 const PICK_UP_EASE = [0.5, 0, 0.75, 0] as const;
 // share of the pick-up spent crouching before the book starts to move
 const ANTICIPATION = 0.3;
+// the fade runs over the end of the pick-up, so the lift is seen before it goes
+const FADE_OUT_S = 0.3; // drives the .wrapper exit transition via --fade-out
 
 // Squash and stretch --squash > 0 flattens the book, < 0 stretches it.
 // crouch first (anticipation), then stretch on the way out
@@ -101,6 +103,7 @@ class Book {
     root.style.setProperty('--page-texture', url(config.pageTexture));
     root.style.setProperty('--stamp-texture', url(config.stampTexture));
     root.style.setProperty('--stamp-hit', `${STAMP_HIT_S}s`);
+    root.style.setProperty('--fade-out', `${FADE_OUT_S}s`);
     // texture handles the color already, border would just double up
     root.style.setProperty(
       '--stamp-color',
@@ -391,7 +394,10 @@ class Book {
   private pickUp(startAt: number): AnimationSequence {
     if (!this.list) return [];
     return [
-      [() => this.wrapper?.classList.remove('is-visible'), { at: startAt }],
+      [
+        () => this.wrapper?.classList.remove('is-visible'),
+        { at: startAt + PICK_UP_S - FADE_OUT_S },
+      ],
       [
         this.list,
         { ...tableToCarried(), '--squash': PICK_UP_SQUASH },
