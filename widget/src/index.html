@@ -46,11 +46,16 @@
       <div class="development-panel__header">Dev Panel</div>
 
       <div class="development-panel__section">
-        <div class="development-panel__section-title">User</div>
+        <label
+          class="development-panel__section-title"
+          for="development-username"
+        >
+          User
+        </label>
         <input
           id="development-username"
           type="text"
-          autocomplete="username"
+          autocomplete="off"
           placeholder="Username"
           spellcheck="false"
           value="TestUser"

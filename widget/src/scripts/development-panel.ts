@@ -8,11 +8,11 @@ import { signedThisStream, storage } from '@/storage';
 import type { Config } from '@/types';
 
 function getName(): string {
-  return (
-    (
-      document.getElementById('development-username') as HTMLInputElement | null
-    )?.value.trim() ?? 'TestUser'
-  );
+  const input = document.getElementById(
+    'development-username'
+  ) as HTMLInputElement | null;
+  const name = input?.value.trim() ?? '';
+  return name === '' ? 'TestUser' : name;
 }
 
 function emulateCommand(
@@ -55,8 +55,6 @@ function emulateChannelPoints(name: string, rewardName: string): void {
         redemption: rewardName,
       },
     },
-    // Double cast because emulate.send expects a branded event type that
-    // doesn't accept a plain object literal without going through unknown first
   } as unknown as Parameters<
     typeof Tixyel.Local.emulate.send<'onEventReceived'>
   >[1]);
@@ -82,123 +80,79 @@ function renderGuests(): void {
   for (const [index, guest] of guests.entries()) {
     const row = document.createElement('div');
     row.className = 'development-panel__guest-row';
-    row.innerHTML = `<span>${index + 1}. ${guest.displayName}</span><span class="development-panel__guest-count">×${guest.count}</span>`;
+    const name = document.createElement('span');
+    name.textContent = `${index + 1}. ${guest.displayName}`;
+    const count = document.createElement('span');
+    count.className = 'development-panel__guest-count';
+    count.textContent = `×${guest.count}`;
+    row.append(name, count);
     container.append(row);
   }
 }
 
+function command(name: string, target?: string): string {
+  const base = `${COMMAND_PREFIX}${name}`;
+  return target ? `${base} @${target}` : base;
+}
+
+// fallback to 1 so the animation runs even with an empty guestbook
+function guestCount(): number {
+  return Object.keys(storage.data.guests).length || 1;
+}
+
 export function initDevelopmentPanel(config: Config): void {
-  const signYoutube = document.getElementById(
-    'development-sign-youtube'
-  ) as HTMLButtonElement | null;
-  signYoutube?.addEventListener('click', () => {
-    emulateCommand(
-      'youtube',
-      getName(),
-      `${COMMAND_PREFIX}${config.signCommandName}`
-    );
-    // Small delay to let storage update propagate before re-rendering the list
+  // the guest list re-renders after storage picks up the emulated event
+  const thenRender = (run: () => void) => () => {
+    run();
     setTimeout(renderGuests, 50);
-  });
+  };
 
-  const signTwitch = document.getElementById(
-    'development-sign-twitch'
-  ) as HTMLButtonElement | null;
-  signTwitch?.addEventListener('click', () => {
-    emulateCommand(
-      'twitch',
-      getName(),
-      `${COMMAND_PREFIX}${config.signCommandName}`
-    );
-    setTimeout(renderGuests, 50);
-  });
-
-  const signPoints = document.getElementById(
-    'development-sign-points'
-  ) as HTMLButtonElement | null;
-  signPoints?.addEventListener('click', () => {
-    emulateChannelPoints(getName(), config.signRewardName);
-    setTimeout(renderGuests, 50);
-  });
-
-  const visitsSelf = document.getElementById(
-    'development-visits-self'
-  ) as HTMLButtonElement | null;
-  visitsSelf?.addEventListener('click', () => {
-    emulateCommand(
-      'youtube',
-      getName(),
-      `${COMMAND_PREFIX}${config.visitsCommandName}`
-    );
-  });
-
-  const visitsOther = document.getElementById(
-    'development-visits-other'
-  ) as HTMLButtonElement | null;
-  visitsOther?.addEventListener('click', () => {
-    emulateCommand(
-      'twitch',
-      'Streamer',
-      `${COMMAND_PREFIX}${config.visitsCommandName} @${getName()}`,
-      true
-    );
-  });
-
-  const resetOther = document.getElementById(
-    'development-reset-other'
-  ) as HTMLButtonElement | null;
-  resetOther?.addEventListener('click', () => {
-    emulateCommand(
-      'twitch',
-      'Streamer',
-      `${COMMAND_PREFIX}${config.resetCommandName} @${getName()}`,
-      true
-    );
-    setTimeout(renderGuests, 50);
-  });
-
-  const topButton = document.getElementById(
-    'development-top'
-  ) as HTMLButtonElement | null;
-  topButton?.addEventListener('click', () => {
-    emulateCommand(
-      'twitch',
-      'Streamer',
-      `${COMMAND_PREFIX}${config.topCommandName}`,
-      true
-    );
-  });
-
-  const animSign = document.getElementById(
-    'development-anim-sign'
-  ) as HTMLButtonElement | null;
-  animSign?.addEventListener('click', () => {
-    // Fallback to 1 so the animation always runs even if the guestbook is empty
-    queueSign(Object.keys(storage.data.guests).length || 1);
-  });
-
-  const animVisits = document.getElementById(
-    'development-anim-visits'
-  ) as HTMLButtonElement | null;
-  animVisits?.addEventListener('click', () => {
-    queueVisit(Object.keys(storage.data.guests).length || 1);
-  });
-
-  const resetSession = document.getElementById(
-    'development-reset-session'
-  ) as HTMLButtonElement | null;
-  resetSession?.addEventListener('click', () => {
-    signedThisStream.clear();
-  });
-
-  const clearAll = document.getElementById(
-    'development-clear-all'
-  ) as HTMLButtonElement | null;
-  clearAll?.addEventListener('click', () => {
-    storage.update({ guests: {}, visits: {} });
-    signedThisStream.clear();
-    renderGuests();
-  });
+  const buttons: Record<string, () => void> = {
+    'development-sign-youtube': thenRender(() =>
+      emulateCommand('youtube', getName(), command(config.signCommandName))
+    ),
+    'development-sign-twitch': thenRender(() =>
+      emulateCommand('twitch', getName(), command(config.signCommandName))
+    ),
+    'development-sign-points': thenRender(() =>
+      emulateChannelPoints(getName(), config.signRewardName)
+    ),
+    'development-visits-self': () =>
+      emulateCommand('youtube', getName(), command(config.visitsCommandName)),
+    'development-visits-other': () =>
+      emulateCommand(
+        'twitch',
+        'Streamer',
+        command(config.visitsCommandName, getName()),
+        true
+      ),
+    'development-reset-other': thenRender(() =>
+      emulateCommand(
+        'twitch',
+        'Streamer',
+        command(config.resetCommandName, getName()),
+        true
+      )
+    ),
+    'development-top': () =>
+      emulateCommand(
+        'twitch',
+        'Streamer',
+        command(config.topCommandName),
+        true
+      ),
+    'development-anim-sign': () => queueSign(guestCount()),
+    'development-anim-visits': () => queueVisit(guestCount()),
+    'development-reset-session': () => signedThisStream.clear(),
+    'development-clear-all': () => {
+      storage.update({ guests: {}, visits: {} });
+      signedThisStream.clear();
+      renderGuests();
+    },
+  };
+  for (const [id, run] of Object.entries(buttons)) {
+    document.getElementById(id)?.addEventListener('click', run);
+  }
 
   renderGuests();
 }
