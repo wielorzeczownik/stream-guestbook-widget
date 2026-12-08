@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.2](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.1...v0.4.2) - 2026-12-08
+
+### Bug Fixes
+
+- Fade out over the end of the pick-up so the lift stays visible (#364) ([096aa64](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/096aa64b14987a3250b1c77e5e8faf257872341d))
+
 ## [0.4.1](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.0...v0.4.1) - 2026-12-08
 
 ### Refactoring

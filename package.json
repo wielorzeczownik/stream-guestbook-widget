@@ -1,6 +1,6 @@
 {
   "name": "stream-guestbook-widget",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "A StreamElements widget for Twitch, YouTube and Kick that opens a guestbook on screen when viewers sign and counts every visit.",
   "license": "MIT",
   "author": "wielorzeczownik",
