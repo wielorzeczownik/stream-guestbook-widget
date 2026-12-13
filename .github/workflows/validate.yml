@@ -46,9 +46,6 @@ jobs:
               - 'vitest.config.ts'
               - 'tixyel.config.ts'
               - '.stylelintrc.json'
-            shell:
-              - '.github/workflows/validate.yml'
-              - 'scripts/**'
             markdown:
               - '.github/workflows/validate.yml'
               - '**/*.md'
@@ -81,20 +78,6 @@ jobs:
       - name: Format check
         if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.filter.outputs.format == 'true' }}
         run: npm run format:check
-
-      - name: Install shfmt and shellcheck
-        if: ${{ !cancelled() && steps.filter.outputs.shell == 'true' }}
-        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-        with:
-          tool: shfmt,shellcheck
-
-      - name: Format check shell scripts
-        if: ${{ !cancelled() && steps.filter.outputs.shell == 'true' }}
-        run: shfmt --diff scripts/
-
-      - name: Lint shell scripts
-        if: ${{ !cancelled() && steps.filter.outputs.shell == 'true' }}
-        run: shellcheck scripts/*.sh
 
       - name: Lint workflows
         if: ${{ !cancelled() && steps.filter.outputs.workflows == 'true' }}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "include-component-in-tag": false,
+  "pull-request-title-pattern": "chore(release): v${version}",
+  "draft": true,
+  "force-tag-creation": true,
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "changelog-sections": [
+        {
+          "type": "feat",
+          "section": "Added"
+        },
+        {
+          "type": "fix",
+          "section": "Fixed"
+        },
+        {
+          "type": "perf",
+          "section": "Changed"
+        },
+        {
+          "type": "revert",
+          "section": "Removed"
+        }
+      ],
+      "extra-files": [
+        {
+          "type": "json",
+          "path": "widget/.tixyel",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "widget/src/fields.json",
+          "jsonpath": "$.widgetVersion.value"
+        }
+      ],
+      "exclude-paths": [
+        ".github",
+        "assets",
+        "tests",
+        ".editorconfig",
+        ".gitignore",
+        ".markdownlint.json",
+        ".prettierignore",
+        ".prettierrc",
+        ".stylelintrc.json",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.md",
+        "README.pl.md",
+        "SECURITY.md",
+        "eslint.config.ts",
+        "renovate.json",
+        "tsconfig.json",
+        "vitest.config.ts"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+- name: ts
+  color: '#3178c6'
+  description: Widget scripts (widget/src/scripts/)
+- name: scss
+  color: '#c6538c'
+  description: Widget styles (widget/src/styles/)

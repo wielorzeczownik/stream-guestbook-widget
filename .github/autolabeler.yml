@@ -1,0 +1,18 @@
+sync-labels: true
+autolabeler:
+  - labels: [documentation]
+    files: ['**/*.md']
+  - labels: [ci]
+    files: ['.github/workflows/**']
+  - labels: [tests]
+    files: ['tests/**']
+  - labels: [ts]
+    files: ['widget/src/scripts/**']
+  - labels: [scss]
+    files: ['widget/src/styles/**']
+  - labels: [enhancement]
+    title: ['/^feat(\(.*\))?!?:/']
+  - labels: [bug]
+    title: ['/^fix(\(.*\))?!?:/']
+  - labels: [breaking change]
+    title: ['/^[a-z]+(\(.*\))?!:/']
