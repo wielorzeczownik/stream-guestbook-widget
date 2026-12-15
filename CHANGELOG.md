@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.2...v0.4.3) (2026-12-15)
+
+
+### Fixed
+
+* **deps:** update dependency motion to v15 ([#376](https://github.com/wielorzeczownik/stream-guestbook-widget/issues/376)) ([8c6b4bd](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/8c6b4bd0c44d58d82e8cf9d828171a94c33c0749))
+
 ## [0.4.2](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.1...v0.4.2) (2026-12-08)
 
 ### Fixed
