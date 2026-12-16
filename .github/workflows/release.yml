@@ -24,9 +24,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
-      pull-requests: write
-      issues: write
+      contents: write # release-please pushes the release branch and tag
+      pull-requests: write # open and merge the release PR
+      issues: write # release-please labels the release PR
     outputs:
       released: ${{ steps.urgent_release.outputs.release_created || steps.release.outputs.release_created }}
       tag: ${{ steps.urgent_release.outputs.tag_name || steps.release.outputs.tag_name }}
@@ -66,8 +66,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      id-token: write
-      attestations: write
+      id-token: write # sign the provenance attestation
+      attestations: write # store the provenance attestation
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -135,7 +135,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # upload assets and publish the draft release
     steps:
       - name: Download widget artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

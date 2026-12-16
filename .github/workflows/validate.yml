@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: read
+      pull-requests: read # paths-filter lists the files of the PR
     outputs:
       code: ${{ steps.filter.outputs.code }}
     steps:
