@@ -9,6 +9,10 @@ concurrency:
   group: validate-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   checks:
     name: Checks
