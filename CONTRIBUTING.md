@@ -23,7 +23,7 @@ npm run typecheck
 npm test
 npm run build
 
-actionlint
+jactionlint
 markdownlint-cli2 "**/*.md" '!node_modules/**' '!CHANGELOG.md'
 ```
 
