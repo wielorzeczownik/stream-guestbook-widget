@@ -21,7 +21,7 @@ defaults:
 jobs:
   release-please:
     name: Release PR
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write # release-please pushes the release branch and tag
@@ -62,7 +62,7 @@ jobs:
     name: Widget
     needs: release-please
     if: ${{ needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: read
@@ -133,7 +133,7 @@ jobs:
       - release-please
       - build-artifacts
     if: ${{ needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
       contents: write # upload assets and publish the draft release
@@ -161,7 +161,7 @@ jobs:
       - release-please
       - build-artifacts
     if: ${{ needs.release-please.outputs.released == 'true' }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions: {}
     env:
