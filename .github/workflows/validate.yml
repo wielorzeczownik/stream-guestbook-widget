@@ -9,9 +9,9 @@ concurrency:
   group: validate-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
-  ACTIONLINT_VERSION: 1.7.12
+defaults:
+  run:
+    shell: bash
 
 jobs:
   checks:
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-      pull-requests: read
+      pull-requests: read # paths-filter lists the files of the PR
     outputs:
       code: ${{ steps.filter.outputs.code }}
     steps:
@@ -73,7 +73,7 @@ jobs:
       - name: Install dependencies
         id: install
         if: ${{ steps.filter.outputs.format == 'true' }}
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Format check
         if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.filter.outputs.format == 'true' }}
@@ -81,10 +81,7 @@ jobs:
 
       - name: Lint workflows
         if: ${{ !cancelled() && steps.filter.outputs.workflows == 'true' }}
-        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
-        with:
-          version: ${{ env.ACTIONLINT_VERSION }}
-          shellcheck: true
+        uses: jdx/jactionlint@a802612e0846e690cda57bfdd3113b53cf4683a2 # v2.7.2
 
       - name: Lint Markdown
         if: ${{ !cancelled() && steps.filter.outputs.markdown == 'true' }}
@@ -114,7 +111,7 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Lint
         run: npm run lint
