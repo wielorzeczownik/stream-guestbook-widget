@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.5](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.4...v0.4.5) (2026-12-19)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#388](https://github.com/wielorzeczownik/stream-guestbook-widget/issues/388)) ([c3fa560](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/c3fa560a7b164aae4a2b88279930d2093eb1a442))
+* **deps:** update dependency @tixyel/streamelements to v7.15.1 ([#383](https://github.com/wielorzeczownik/stream-guestbook-widget/issues/383)) ([ff28b2e](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/ff28b2e51826ed178a16ff2ddbc31e07ae6cb76a))
+
 ## [0.4.4](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.3...v0.4.4) (2026-12-16)
 
 
