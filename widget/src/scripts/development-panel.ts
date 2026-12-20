@@ -8,9 +8,9 @@ import { signedThisStream, storage } from '@/storage';
 import type { Config } from '@/types';
 
 function getName(): string {
-  const input = document.getElementById(
-    'development-username'
-  ) as HTMLInputElement | null;
+  const input = document.querySelector<HTMLInputElement>(
+    '#development-username'
+  );
   const name = input?.value.trim() ?? '';
   return name === '' ? 'TestUser' : name;
 }
