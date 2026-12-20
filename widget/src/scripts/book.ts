@@ -70,12 +70,8 @@ type BookQueueItem = {
 };
 
 class Book {
-  private readonly wrapper = document.getElementById(
-    'wrapper'
-  ) as HTMLDivElement | null;
-  private readonly list = document.getElementById(
-    'book'
-  ) as HTMLUListElement | null;
+  private readonly wrapper = document.querySelector<HTMLDivElement>('#wrapper');
+  private readonly list = document.querySelector<HTMLUListElement>('#book');
   private readonly queue = new Tixyel.modules.useQueue<BookQueueItem>({
     processor: async ({ value: { count, visit, onDone } }) => {
       await (visit ? this.showVisit(count) : this.showSign(count));
@@ -111,7 +107,7 @@ class Book {
     );
   }
 
-  private getPage(item: HTMLDivElement | HTMLLIElement): HTMLDivElement | null {
+  private getPage(item: HTMLDivElement | HTMLLIElement) {
     return item.querySelector<HTMLDivElement>('.book__page');
   }
 
@@ -187,9 +183,8 @@ class Book {
   private buildPages(count: number, shouldMarkNew = true): void {
     const { stampsPerPage } = this.config;
 
-    const backCover = this.list?.querySelector<HTMLElement>(
-      '.book__list-item:last-child'
-    );
+    const backCover =
+      this.list?.querySelector('.book__list-item:last-child') ?? undefined;
 
     // each leaf = front + back face
     const STAMPS_PER_LEAF = 2 * stampsPerPage;
@@ -261,10 +256,7 @@ class Book {
       .filter((page): page is HTMLDivElement => page !== null);
   }
 
-  private insertLeaf(
-    leaf: HTMLLIElement,
-    backCover?: HTMLElement | null
-  ): void {
+  private insertLeaf(leaf: HTMLLIElement, backCover?: Element): void {
     if (backCover) {
       this.list?.insertBefore(leaf, backCover);
     } else {
