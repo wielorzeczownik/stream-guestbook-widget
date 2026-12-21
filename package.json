@@ -56,6 +56,6 @@
   },
   "dependencies": {
     "@tixyel/streamelements": "7.15.1",
-    "motion": "15.0.2"
+    "motion": "15.0.3"
   }
 }
