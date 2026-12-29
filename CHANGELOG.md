@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.7](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.6...v0.4.7) (2026-12-29)
+
+
+### Fixed
+
+* **deps:** lock file maintenance ([#407](https://github.com/wielorzeczownik/stream-guestbook-widget/issues/407)) ([d662aba](https://github.com/wielorzeczownik/stream-guestbook-widget/commit/d662aba0b49b7b3ed3d67aaf6b0df290d6c0249e))
+
 ## [0.4.6](https://github.com/wielorzeczownik/stream-guestbook-widget/compare/v0.4.5...v0.4.6) (2026-12-26)
 
 
